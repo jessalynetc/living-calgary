@@ -20,6 +20,8 @@ Phase 0B should identify authoritative metadata/terms and published download det
 
 ## Delivery and recovery
 
+[Draft PR #1](https://github.com/jessalynetc/living-calgary/pull/1) was created successfully in the Calgary fork after pushing the initial documentation commit `2b26e48a278dfe35fd92cb53bb712b334e7aa2d0`. It is open, draft and unmerged; use it for owner review. The task report and PR head show the ending SHA after this receipt update. The recovery commands below are conditional, not outstanding manual work.
+
 Authorized delivery is commit/push this phase branch and create a **draft** PR with base `jessalynetc/living-calgary:main`. No merge. If push/PR fails, keep the local committed branch reviewable and report the exact Git/tool error, final SHA and manual action. From an authorized checkout, the equivalent steps are:
 
 ```sh

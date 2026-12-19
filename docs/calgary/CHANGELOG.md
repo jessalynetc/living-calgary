@@ -9,4 +9,6 @@
 - Recorded 28 discovered, unvalidated source leads in a separate machine-readable documentation inventory; no runtime sources registered.
 - Recorded actual local validation and limitations. No feature/engine/workflow/package/license/reference-city changes, installation, large download, bake or deployment.
 
-Owner approval and any next-phase work remain pending. Final Git commit and draft PR identifiers are supplied by delivery metadata/task report.
+- Pushed the discovery branch and opened [draft PR #1](https://github.com/jessalynetc/living-calgary/pull/1) against the Calgary fork main; recorded the delivery receipt. No merge performed.
+
+Owner approval and any next-phase work remain pending. Final Git commit identifiers are supplied by delivery metadata/task report.

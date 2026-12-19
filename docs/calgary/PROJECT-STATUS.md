@@ -20,7 +20,7 @@ Provider network access is restricted (Calgary portal CONNECT denied); full GIS 
 
 ## Delivery tracking
 
-Target: draft PR from `discovery/phase-0a` to `jessalynetc/living-calgary:main`. Final commit/PR status is recorded in the task report and GitHub metadata after final validation; do not interpret this planned target as proof of a successful push. No merge is authorized. [Handoff](HANDOFF.md) supplies recovery steps if delivery is blocked.
+Published branch: `discovery/phase-0a`. [Draft PR #1](https://github.com/jessalynetc/living-calgary/pull/1) targets `jessalynetc/living-calgary:main`; GitHub confirmed draft/open/unmerged. Initial documentation commit `2b26e48a278dfe35fd92cb53bb712b334e7aa2d0` was pushed successfully. This delivery receipt is a subsequent documentation-only commit; its final SHA is in the task report and PR head metadata. No merge is authorized. [Handoff](HANDOFF.md) supplies recovery steps if needed.
 
 ## Approval gate
 

@@ -181,5 +181,16 @@
     "sensitive_information_review": "Credential-pattern scan and content review passed; no credentials or unnecessary personal data found",
     "external_link_validation": "Not performed; owner-supplied data links remain unverified",
     "review_script": "Task-local /workspace/scratch/living-calgary-phase0a-review.py; not an application change"
+  },
+  "delivery": {
+    "repository": "jessalynetc/living-calgary",
+    "base": "main",
+    "head": "discovery/phase-0a",
+    "initial_documentation_commit": "2b26e48a278dfe35fd92cb53bb712b334e7aa2d0",
+    "initial_push": "SUCCESS",
+    "pr_url": "https://github.com/jessalynetc/living-calgary/pull/1",
+    "draft": true,
+    "merged": false,
+    "ending_sha_location": "PR head metadata and final task report after this receipt commit"
   }
 }
