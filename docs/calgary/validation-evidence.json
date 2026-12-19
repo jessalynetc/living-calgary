@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-19",
+  "tested_source_commit": "a0ba8ba50f7724fda38c9d2cc91703f7df4dee53",
+  "phase_branch": "discovery/phase-0a",
+  "dependency_installation_performed": false,
+  "existing_artifacts_used": [
+    "node_modules",
+    "Boston tiles in web/public/city"
+  ],
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm test",
+      "result": "PASS",
+      "test_files_passed": 6,
+      "tests_passed": 68
+    },
+    {
+      "command": "npm run build",
+      "result": "PASS"
+    },
+    {
+      "command": "CITY=seattle npm run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "CITY=seattle npm test",
+      "result": "PASS_WITH_SKIPS",
+      "test_files_passed": 5,
+      "tests_passed": 54,
+      "tests_skipped": 2,
+      "skip_reason": "Seattle tiles absent; baked-city tests are conditional"
+    },
+    {
+      "command": "CITY=seattle npm run build",
+      "result": "PASS"
+    },
+    {
+      "command": "node better-sqlite3 :memory: SELECT sqlite_version()",
+      "result": "PASS",
+      "sqlite_version": "3.53.2"
+    },
+    {
+      "command": "Feed-disabled Seattle server loopback smoke",
+      "result": "PASS_WITH_LIMITATIONS",
+      "environment": {
+        "CITY": "seattle",
+        "DISABLE_ADAPTERS": ".",
+        "HOST": "127.0.0.1",
+        "PORT": "8791",
+        "DATA_DIR": "data/phase0a-smoke",
+        "TILES_DIR": "data/phase0a-empty"
+      },
+      "observed": [
+        "HTTP 200 /api/health; ok false with zero feeds",
+        "Living Seattle page title",
+        "SSE retry: 3000 and event: s initial snapshot",
+        "SQLite file created",
+        "Process terminated after check"
+      ],
+      "not_tested": [
+        "Live feeds",
+        "Scene rendering",
+        "Compressed streaming",
+        "Heartbeat/reconnect/load",
+        "Persistent host recovery"
+      ]
+    },
+    {
+      "command": "Playwright chromium.launch executablePath=/usr/bin/chromium headless=true; canvas.getContext(webgl2)",
+      "result": "PASS",
+      "webgl2_context": true,
+      "not_tested": [
+        "Hardware acceleration",
+        "Scene visual quality",
+        "GPU performance"
+      ]
+    },
+    {
+      "command": "curl -I --max-time 10 https://data.calgary.ca/",
+      "result": "BLOCKED_BY_ENVIRONMENT_PROXY",
+      "proxy_status": 403,
+      "provider_response_received": false
+    },
+    {
+      "command": "gh api repos/jessalynetc/living-calgary/actions/permissions",
+      "result": "ACCESS_DENIED",
+      "http_status": 403,
+      "settings_changed": false
+    }
+  ],
+  "inspection_scope": "Minimum explicit list of files reviewed through full reads, excerpts or targeted search matches. Not a claim of complete line-by-line review. Directory inventories additionally covered cities, shared, server, web, tools, registry and tests.",
+  "inspected_paths": [
+    "README.md",
+    "ARCHITECTURE.md",
+    "CONTRIBUTING.md",
+    "ROADMAP.md",
+    "DATA_LICENSES.md",
+    "LICENSE",
+    "docs/NEW_CITY.md",
+    "docs/ADAPTERS.md",
+    "docs/DEPLOY.md",
+    "package.json",
+    ".gitignore",
+    ".github/workflows/check.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    "shared/city.ts",
+    "shared/geo.ts",
+    "shared/model.ts",
+    "shared/units.ts",
+    "cities/seattle/city.json",
+    "cities/seattle/bake.json",
+    "cities/seattle/registry/sources.json",
+    "cities/seattle/adapters/water/tide.ts",
+    "cities/boston/bake.sh",
+    "cities/boston/bake/requirements.txt",
+    "cities/boston/rules.ts",
+    "server/src/core/load.ts",
+    "server/src/core/adapter.ts",
+    "server/src/core/db.ts",
+    "server/src/core/stream.ts",
+    "server/src/core/runtime.ts",
+    "server/src/core/store.ts",
+    "server/src/intel/engine.ts",
+    "server/src/main.ts",
+    "server/src/adapters/transit/gtfs-rt.ts",
+    "server/src/adapters/transit/_gtfs.ts",
+    "server/src/adapters/env/weather.ts",
+    "server/src/adapters/sea/ais.ts",
+    "tools/bake.sh",
+    "tools/bake/world.sh",
+    "tools/bake/requirements.txt",
+    "tools/bake/geo.py",
+    "tools/bake/bake.py",
+    "tools/bake/fill_dtm.py",
+    "tools/bake/fetch_overture.py",
+    "tools/bake/codec.py",
+    "tools/bake/shapes.py",
+    "tools/new-city.mjs",
+    "tools/pack-city.sh",
+    "tools/get-city.sh",
+    "tools/dev/browser.mjs",
+    "web/vite.config.ts",
+    "web/src/engine/water.ts",
+    "web/src/engine/sky.ts",
+    "web/src/engine/codec.ts",
+    "web/src/live/fleet.ts",
+    "web/src/live/store.ts",
+    "web/src/ui/clock.ts",
+    "web/src/ui/app.ts",
+    "web/src/live/layers.ts",
+    "tests/city.test.ts",
+    "tests/units.test.ts",
+    "vitest.config.ts",
+    "Dockerfile",
+    "compose.yaml"
+  ],
+  "inspected_path_count": 63,
+  "untested": [
+    "Calgary APIs/data licenses",
+    "Official Multipatch or LiDAR conversion",
+    "Any GIS bake",
+    "Claude Code Cloud capabilities",
+    "Docker image/Compose execution",
+    "Hosted deployment",
+    "Vendor pricing/quotas",
+    "Durability across environment recreation"
+  ],
+  "documentation_checks": {
+    "status": "PASS",
+    "tracked_additions": 17,
+    "requested_markdown_documents": 13,
+    "local_markdown_links_checked": 35,
+    "inventory_records_checked": 28,
+    "scope": "Only AGENTS.md, CLAUDE.md and docs/calgary additions; existing tracked files unchanged",
+    "staged_diff_review": "Complete diff scanned; authored documents and generated inventory reviewed; git diff --cached --check passed",
+    "sensitive_information_review": "Credential-pattern scan and content review passed; no credentials or unnecessary personal data found",
+    "external_link_validation": "Not performed; owner-supplied data links remain unverified",
+    "review_script": "Task-local /workspace/scratch/living-calgary-phase0a-review.py; not an application change"
+  }
+}
