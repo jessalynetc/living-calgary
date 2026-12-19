@@ -1,0 +1,1075 @@
+{
+  "schema_version": 1,
+  "inventory_kind": "documentation-discovery",
+  "runtime_registration": false,
+  "prepared_on": "2026-12-19",
+  "source_count": 28,
+  "unknown_value_policy": "Unknown values remain null. Candidate labels and hypotheses are not confirmed source metadata.",
+  "validation_note": "Portal HEAD was denied by the local network proxy; no source validation occurred.",
+  "sources": [
+    {
+      "source_id": "calgary-3d-buildings",
+      "candidate_label": "Official 3D Buildings",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/cchr-krqg",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Official mesh candidate for skyline",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What delivery format is actually available? Does it contain Multipatch geometry, textures, a documented horizontal CRS and vertical datum?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-building-footprints",
+      "candidate_label": "Building Footprints",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/uc4c-6kbd",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Footprint geometry and model cross-checks",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Are heights, stable building IDs, observation dates and model join keys present?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-dem",
+      "candidate_label": "Digital Elevation Model",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/eink-tu9p",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Terrain candidate",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Is this bare-earth DTM or DSM? What are resolution, nodata, vertical datum, source date and download size? Is raw LiDAR separately available?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-community-boundaries",
+      "candidate_label": "Community Boundaries",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/ab7m-fwn6",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Named areas and demographic joins",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which boundary version, IDs, CRS and completeness are published?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-parks",
+      "candidate_label": "Parks",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/g9tt-m7s3",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Park areas and land cover",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Are these polygons, facilities or ownership areas? What dates and public-access restrictions apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-pathways",
+      "candidate_label": "Pathways",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/grtb-2v3j",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Path geometry",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which pathway types, closures, connectivity and elevation attributes are represented?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-hydrology",
+      "candidate_label": "Hydrology",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/5fk8-xqeu",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Bow/Elbow banks and other surface water",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Does coverage include both rivers? Are features lines or polygons, and is any water-surface datum/elevation provided?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "openstreetmap",
+      "candidate_label": "OpenStreetMap",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "OpenStreetMap contributors",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Roads, rail, land use and baseline geometry",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which authorized extract covers the approved extent? What ODbL attribution and derived-database obligations apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "overture-maps",
+      "candidate_label": "Overture Maps",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Overture Maps Foundation",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "physical",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Fallback footprints and water",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which release and source-level licenses apply? How complete are Calgary heights and parts, and how will official geometry replace duplicates?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-static-gtfs",
+      "candidate_label": "Static GTFS",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary / Calgary Transit (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/npk7-z3bj",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Routes, calendars and baked transit shapes",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": "GTFS ZIP/static tables",
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What is the actual ZIP download endpoint, license, calendar horizon, agency timezone and shapes coverage?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-vehicle-positions",
+      "candidate_label": "Vehicle Positions",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary / Calgary Transit (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/am7c-qe3u",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Observed buses and CTrain if covered",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": "GTFS-Realtime protobuf, subject to confirmation",
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What documented protobuf endpoint/auth/rate limits apply? Are CTrain and buses covered and provider timestamps reliable?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-trip-updates",
+      "candidate_label": "Trip Updates",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary / Calgary Transit (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/gs4m-mdc2",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Predicted arrivals and service state",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": "GTFS-Realtime protobuf, subject to confirmation",
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "How do trip IDs join to the current static feed, and which predictions/uncertainty/cancellations are supplied?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-service-alerts",
+      "candidate_label": "Service Alerts",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary / Calgary Transit (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/jhgn-ynqj",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Transit alerts",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": "GTFS-Realtime protobuf, subject to confirmation",
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What endpoint, active periods, translations, affected entities and license apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-traffic-incidents",
+      "candidate_label": "Traffic Incidents",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/4jah-h97u",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Traffic events",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What are report/clearance times, expiry rules, coordinate quality, duplicate policy and terms?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-traffic-cameras",
+      "candidate_label": "Traffic Cameras",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "mobility",
+      "documentation_url": "https://data.calgary.ca/d/k7p9-kppz",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Optional traffic image links",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Are images licensed for display/relay? What refresh, privacy, retention and linking restrictions apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "eccc-weather",
+      "candidate_label": "Environment and Climate Change Canada",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Environment and Climate Change Canada",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": "https://api.weather.gc.ca/",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Observed weather and alerts candidates",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which documented collection/stations cover Calgary? Which values are observations versus models, and what quality flags/terms apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "wsc-water",
+      "candidate_label": "Water Survey of Canada",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Water Survey of Canada",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": "https://wateroffice.ec.gc.ca/",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "River stage and discharge",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which stations cover the Bow/Elbow, how is provisional/ice-affected data marked, and what datum/units/history/API terms apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "open-meteo",
+      "candidate_label": "Open-Meteo",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Open-Meteo",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Estimated model weather fallback",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which products, license/commercial-use/rate limits and variables apply? Verify snowfall interval conversion and unavailable fields.",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "alberta-environmental-monitoring",
+      "candidate_label": "Alberta air quality and environmental monitoring",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Government of Alberta (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Air quality / AQHI candidate",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which authoritative portal/stations/API and reuse terms apply? Distinguish AQHI, concentrations and averaging windows.",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-flood-maps",
+      "candidate_label": "Calgary flood maps",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary (candidate attribution)",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Flood extent overlay candidate",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which authoritative maps, scenario/reference dates, CRS, license and uncertainty notices apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-snow-clearing-lines",
+      "candidate_label": "Snow Clearing Lines",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "environment",
+      "documentation_url": "https://data.calgary.ca/d/fsgt-t5i5",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Winter operations context",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Does the dataset describe planned routes or actual completion? What timestamps and limitations prevent mislabeling it live?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-311",
+      "candidate_label": "311 Service Requests",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "civic",
+      "documentation_url": "https://data.calgary.ca/d/iahh-g8bj",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Aggregated civic events",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which personal/free-text fields need removal, how are addresses generalized, and what reporting/status dates and terms apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-building-permits",
+      "candidate_label": "Building Permits",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "civic",
+      "documentation_url": "https://data.calgary.ca/d/c2es-76ed",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Permit events and records",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What status/date fields and parcel/building joins exist? Does issuance imply any actual construction evidence?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-development-permits",
+      "candidate_label": "Development Permits",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "civic",
+      "documentation_url": "https://data.calgary.ca/d/6933-unw5",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Development context",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Are approved/active/withdrawn states distinguishable? Are linked plans/models separately licensed?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-property-assessments",
+      "candidate_label": "Property Assessments",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "civic",
+      "documentation_url": "https://data.calgary.ca/d/4bsw-nn7w",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Building/parcel records",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which assessment year and join keys apply? How are multiunit properties handled without republishing owner information?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-community-profiles",
+      "candidate_label": "Community Profiles",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "community",
+      "documentation_url": "https://www.calgary.ca/communities/profiles.html",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Aggregated demographics",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which years, machine-readable tables, geographies, suppression rules and licenses are provided?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "statistics-canada",
+      "candidate_label": "Statistics Canada",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "Statistics Canada",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "community",
+      "documentation_url": null,
+      "documentation_url_status": "NOT_SUPPLIED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Census/community demographic context",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "Which tables and geography vintages match community boundaries? What suppression, redistribution and attribution rules apply?",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    },
+    {
+      "source_id": "calgary-historic-city-limits",
+      "candidate_label": "Historic City Limits",
+      "label_status": "UNVERIFIED_OWNER_SUPPLIED_LABEL",
+      "provider": "City of Calgary",
+      "provider_status": "OWNER_SUPPLIED_NOT_INDEPENDENTLY_CONFIRMED",
+      "category": "history",
+      "documentation_url": "https://data.calgary.ca/d/rkvn-tce9",
+      "documentation_url_status": "OWNER_SUPPLIED_NOT_VISITED",
+      "api_endpoint": null,
+      "expected_data_format": null,
+      "expected_spatial_coverage": null,
+      "expected_update_frequency": null,
+      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_url": null,
+      "authentication_requirements": null,
+      "discovery_status": "DISCOVERED",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "proposed_application": "Urban expansion boundary history",
+      "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
+      "format_hypothesis": null,
+      "known_limitations": [
+        "Only a research lead from the owner brief; dataset identity, availability and metadata not independently confirmed.",
+        "No endpoint/schema/license/authentication/freshness/spatial validation performed in Phase 0A."
+      ],
+      "outstanding_research_questions": [
+        "What periods and georeferencing quality apply? These boundaries do not establish individual building construction dates.",
+        "Confirm official title/provider, documented access URL, format, actual coverage, update cadence, authentication/rate limits and exact reuse/attribution terms."
+      ],
+      "evidence": [
+        {
+          "kind": "owner_task_brief",
+          "phase": "0A",
+          "verification": "discovery_only"
+        }
+      ]
+    }
+  ]
+}
