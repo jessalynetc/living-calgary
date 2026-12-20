@@ -8,12 +8,12 @@ Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC�
 
 | Task | Result |
 |---|---|
-| T1 Plus 15 | Validated. **Raised drawing BLOCKED on an engine change** (the bake ignores `min_height`). Found and fixed a Phase 1 defect city-locally: 64 skywalks were drawn as solid blocks from the ground across streets; they are now taken out of the building input. No day/night options yet (nothing raised to show) |
+| T1 Plus 15 | Validated; 85 walkways now drawn **raised** (base at posted clearance, 3.5 m deep, both ESTIMATE where noted) after the owner approved the `min_height` engine change (LC-042). The 64 street-blocking duplicates stay removed. Two looks to choose from: A glass, B concrete (day/night screenshots) |
 | T2 River pathways + bridges | Done city-locally: 292 City pathway segments (16.4 km) added where OSM has none; 1,273 duplicates dropped (OSM priority); 5 pedestrian bridges labelled incl. Peace Bridge; 0 segments in water, 0 floating |
 | T3 CTrain scheduled | Done city-locally, **stays in P0**: timetable feed, 4,111 trips, holiday calendar, ~21 trains on the line at Sunday midday, labelled "Scheduled, not live", runs with all networks down (test) |
 | T4 Opening view | Set in `cities/calgary/city.json` (skyline from the south-west, looking north-east toward YYC) |
 | T5 Citywide pre-check | Table below (ESTIMATE); 2B prerequisites listed |
-| Haze (Phase 1.2 T3, carried over) | **Cause found (FACT from the shader):** the engine's edge-of-world fog margins (0.7–1.7 km + 3 km fade + ±1.3 km noise) are sized for Boston's ~30 km bake; Calgary's bake frame is ~4.6 × 3.7 km, so almost every pixel is in the margin. Not timing, not weather data, not depth of field (tested off: no change). Software rendering not shown to matter |
+| Haze (Phase 1.2 T3, carried over) | Cause: edge-of-world fog sized for 30–50 km bakes. **Fixed** (LC-043): fog margins scale with the frame below 20 km; Boston and Seattle unchanged. Fixing it uncovered an engine tile-selection bug for high-altitude cities, also fixed (LC-045, needs owner confirmation) |
 
 ## T1 — Plus 15 network
 
@@ -25,9 +25,16 @@ Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC�
 
 **Defect found in Phase 1 (FACT):** the engine extrudes every footprint from the ground (`bake.py` l.513–560 never reads `min_height`), so those 64 skywalks were solid blocks across their streets. **Fixed city-locally:** `cities/calgary/bake/calgary_layers.py` removes them from `building.parquet` (original kept as `building_city.parquet`).
 
-**Drawing them raised: needs an engine change (MUST ASK, not made).** Smallest change: honour `min_height` in the building extrusion (extrude from `z0 + min_height` to `z0 + height`), which is Overture's own field meaning and an upstream candidate. Then Calgary sets `min_height = posted_clearance` for the 85 walkways. Night look proposal (not built): the walkway's window band lit like the existing lit-window treatment, at a lower intensity than towers, so the network reads as a thin glowing chain at night. Day/night screenshots to choose from come after the engine change.
+**Drawn raised (owner-approved engine change, LC-042).** `bake.py` honours `min_height` when a city's `bake.json` sets `"min_height": true` (default off, so other cities bake as before). `calgary_layers.py` adds the 85 walkways back as structures with `min_height` = posted clearance (4.6 m for the 3 without one, ESTIMATE) and height = clearance + 3.5 m (ESTIMATE). FACT from the served tiles: 85 walkway records, e.g. base 1,053.0 m, top 1,056.5 m above sea level. Their look comes from `bake.json` `landmarks` (existing mechanism): **option A glass** (committed default) or **option B concrete**. At night both use the engine's normal lit-window treatment; a dedicated glowing-band look would be a further engine change.
 
-**Label:** "Plus 15 skywalk network — City of Calgary" is reserved for when the walkways are drawn; the Sources credit already lists Plus 15.
+| Option | Day (12:29 local) | Night (Light preview 21:30) |
+|---|---|---|
+| A glass | [day](screenshots/p2a-p15-a-glass-day.png) | [night](screenshots/p2a-p15-a-glass-night.png) |
+| B concrete | [day](screenshots/p2a-p15-b-concrete-day.png) | [night](screenshots/p2a-p15-b-concrete-night.png) |
+
+Side by side: [p2a-p15-options.png](screenshots/p2a-p15-options.png). In these views the walkways are the slabs bridging the streets between towers.
+
+**Label:** each walkway carries the building name "Plus 15 skywalk network — City of Calgary", so hover shows that text.
 
 ## T2 — River pathways and pedestrian bridges
 
@@ -64,7 +71,7 @@ ESTIMATE/limitations: delays, short turns and disruptions are not shown; GTFS sh
 | Software rendering | Same shader on GPU would compute the same fog factor | Unlikely (not testable here) |
 | **Edge-of-world fog vs small frame** | `env.ts` l.56: fog rises to 1 within 0.7–1.7 km of the west/north/south edges + 3 km smoothstep + ±1.3 km noise | **Cause** |
 
-Recommendations (not done): (a) **engine**: scale the edge margins to the frame size (e.g. a fraction of the box) — small, upstream-worthy, MUST ASK; or (b) **config**: widen `bounds` by ~3 km of context on each side (bigger bake and downloads; extent decision for the owner). (a) is cheaper and keeps the Downtown + Beltline scope.
+Recommendations (owner chose (a), done, LC-043): (a) **engine**: scale the edge margins to the frame size (e.g. a fraction of the box) — small, upstream-worthy, MUST ASK; or (b) **config**: widen `bounds` by ~3 km of context on each side (bigger bake and downloads; extent decision for the owner). (a) is cheaper and keeps the Downtown + Beltline scope.
 
 ## T5 — Citywide pre-check (2B), all ESTIMATE unless marked
 
@@ -87,12 +94,15 @@ Basis: this bake (FACT): frame 17.0 km² inside 24 one-km tiles; tiles 4.0 MB; `
 
 ## Also found: 120 m height cap (FACT)
 
-`bake.py` clamps every building to 120 m (`np.clip(h, 2.6, 120)`). 36 City structures in the frame are taller (max 243.2 m), so Calgary's tallest towers are cut to 120 m. Raising the cap to 255 m (the tile attribute's u1 limit) is a one-line engine change: MUST ASK, not made.
+`bake.py` clamps every building to 120 m (`np.clip(h, 2.6, 120)`). 36 City structures in the frame are taller (max 243.2 m), so Calgary's tallest towers are cut to 120 m. Owner approved; now configurable up to 255 m, Calgary set to 255 (LC-044).
 
-## Engine changes needed (none made)
+## Engine changes (owner-approved 2026-12-20, made)
 
-| Change | Why | Size |
+| Change | Where | Other cities |
 |---|---|---|
-| Honour `min_height` when extruding buildings | Plus 15 raised walkways | small, upstream candidate |
-| Scale edge-of-world fog margins to the frame | Haze over the small Calgary frame | small, upstream candidate |
-| Raise the 120 m building cap to 255 m | Calgary's tallest towers | one line |
+| Honour `min_height` (LC-042) | `tools/bake/bake.py`, opt-in `bake.json` `"min_height": true` | off by default: identical |
+| Height cap 120 m → configurable, max 255 m (LC-044) | `bake.py`, opt-in `bake.json` `"max_height"`; Calgary 255 | default 120: identical |
+| Edge fog scales with the frame (LC-043) | `web/src/engine/env.ts`: frames under 20 km close all four edges, fully fogged at the edge, fade over 4 km × scale | frames ≥ 20 km take the old code path unchanged (Boston ~49 km, Seattle ~34 km by bounds) |
+| **Not separately approved:** tile selection and culling use height above ground (LC-045) | `web/src/engine/tiles.ts`: tile distance, visibility sphere and mesh culling spheres used sea level; at Calgary's ~1,040 m nearby ground tiles were judged far or out of view, so the sea plane 1 km below showed through (previously hidden by the fog) | only where ground is > 500 m above sea level: identical for Boston and Seattle |
+
+[Opening view after the fog fix](screenshots/p2a-open-fogscaled.png), [river](screenshots/p2a-river-fogscaled.png). Earlier fogged shots are kept for comparison.

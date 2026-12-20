@@ -12,8 +12,8 @@ Server in this cloud container:
 Before Boston/Seattle tests, move `web/public/city` aside and back afterwards.
 
 ## Known issues
-- Edge-of-world fog covers most of the small frame (LC-039); the river corridor is fully fogged.
-- Towers capped at 120 m (LC-040). Plus 15 not drawn raised (LC-037).
+- The server caches the built web app at start: restart it after every `npm run build`.
+- Plus 15 look not chosen yet (LC-046); LC-045 awaits owner confirmation.
 
 ## Next (only after owner approval)
-Engine changes (min_height, edge fog or wider bounds, height cap), then Plus 15 day/night options; City OGL reply (LC-027); 2B prerequisites in doc 10.
+Owner choices LC-045/046; City OGL reply (LC-027); 2B prerequisites in doc 10.

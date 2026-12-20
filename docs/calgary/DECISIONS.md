@@ -43,6 +43,11 @@ Status is explicit: **authorized constraint** comes from the owner's Phase 0A br
 | LC-037 | FACT + DECISION (agent, within scope) | 64 Plus 15 walkways were ground-extruded street-blocking blocks (City 3D Buildings duplicates); removed city-locally from the building input. Raised drawing needs engine `min_height` support: MUST ASK, not made |
 | LC-038 | DECISION (agent, within scope) | Pathways: OpenStreetMap has priority; City pathways added only where ≥ 70 % of a segment is > 6 m from any OSM path |
 | LC-039 | FACT | Haze cause: engine edge-of-world fog margins sized for large bakes cover nearly all of Calgary's ~4.6 × 3.7 km frame. Fix needs an engine change or wider bounds (owner choice) |
+| LC-042 | DECISION (owner) + executed | Engine: bake honours `min_height` (opt-in per city); Plus 15 drawn raised |
+| LC-043 | DECISION (owner) + executed | Engine: edge fog scales with frame size (chosen over wider bounds); unchanged for frames ≥ 20 km |
+| LC-044 | DECISION (owner) + executed | Engine: building height cap configurable up to 255 m (opt-in); Calgary 255 |
+| LC-045 | Executed by agent, **owner confirmation needed** | Engine: tile distance/culling relative to ground for cities > 500 m above sea level; required for LC-043 to work in Calgary |
+| LC-046 | OPEN (owner) | Plus 15 look: option A glass (default) or B concrete |
 | LC-041 | FACT (owner) | Calgary stays on UTC−6 in winter (first year without the change to winter time); the container's time-zone data is correct |
 | LC-040 | FACT | Engine caps building height at 120 m; 36 Calgary towers taller (max 243 m). Raising to 255 m is an engine change: MUST ASK |
 ## Separate candidate engine-change ledger
@@ -61,4 +66,4 @@ Nothing in this table was implemented or approved. Each needs a minimal reproduc
 
 ## Owner decisions pending
 
-Phase 2A engine approvals (none made): honour `min_height` (Plus 15 raised), scale edge fog to the frame (or widen bounds), lift the 120 m cap. Plus 15 day/night look after that. Still open: City OGL reply (LC-027), adsb.fi permission for any public use (LC-030), 2B geofabrik/host/storage (LC-024). No paid service or deployment choice has been made.
+Confirm or revert LC-045 (tile culling change made without separate approval); choose the Plus 15 look (LC-046). Still open: City OGL reply (LC-027), adsb.fi permission for any public use (LC-030), 2B geofabrik/host/storage (LC-024). No paid service or deployment choice has been made.

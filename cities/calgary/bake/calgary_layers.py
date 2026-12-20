@@ -3,7 +3,7 @@
 1. Plus 15 (City "Plus 15 Bridges", fu7z-c7ar): the City 3D Buildings also model the skywalks as structures, and the
    engine extrudes every footprint from the ground, so each skywalk became a solid block across its street. Footprints
    that match a Plus 15 polygon (IoU > 0.5) are taken out of building.parquet (the original is kept as
-   building_city.parquet). Drawing the skywalks raised needs the bake to honour min_height (engine change, not made).
+   building_city.parquet). They go back in as raised walkways (min_height = posted clearance), drawn raised via bake.json "min_height".
 2. River pathways (City "Parks Pathways", qndb-27qm) are added to the OSM road layer as cycleway-width paths.
    OpenStreetMap keeps priority: a City segment is dropped where 70 % or more of it lies within 6 m of an OSM
    footway, cycleway or path. City segments over a City bridge polygon (Bridges, vchq-db2i) are marked as bridges.
@@ -28,8 +28,18 @@ for g in p15:
     for j in T.query(g, predicate='intersects'):
         if B[j].intersection(g).area / B[j].union(g).area > 0.5: drop.add(rows[j][0])
 con.execute("create temp table d(id varchar)"); con.executemany("insert into d values (?)", [[i] for i in drop])
-con.execute(f"copy (select * from '{orig}' where id not in (select id from d)) to '{bp}' (format parquet)")
-rep['plus15'] = {'polygons': len(p15), 'skywalk_blocks_removed_from_buildings': len(drop)}
+# each walkway goes back in raised: base at its posted clearance (ESTIMATE 4.6 m where missing), 3.5 m deep
+# (ESTIMATE). bake.json "min_height": true makes the bake draw it from that base.
+def clr(p):
+    try: return float(str(p.get('posted_clearance') or '').split()[0])
+    except ValueError: return None
+con.execute("create temp table w(id varchar, height double, min_height double, name varchar, class varchar, wkb blob)")
+feats = json.load(open(f'{P}/fu7z-c7ar.geojson'))['features']; est = 0
+for i, f in enumerate(feats):
+    c = clr(f['properties']); est += c is None; c = c or 4.6
+    con.execute("insert into w values (?,?,?,?,?,?)", [f'calgary-plus15:{i}', c + 3.5, c, 'Plus 15 skywalk network — City of Calgary', 'plus15', shapely.geometry.shape(f['geometry']).wkb])
+con.execute(f"copy (select * from '{orig}' where id not in (select id from d) union all by name select * from w) to '{bp}' (format parquet)")
+rep['plus15'] = {'polygons': len(p15), 'skywalk_blocks_removed_from_buildings': len(drop), 'walkways_added_raised': len(feats), 'clearance_estimated': est, 'deck_depth_m_estimate': 3.5}
 # ---- 2. City pathways into the road layer
 L = pickle.load(open(f'{G}/osm/layers.pkl', 'rb'))
 L.setdefault('_osm_roads', list(L['road'])); L['road'] = list(L['_osm_roads']); L['poi'] = [p for p in L['poi'] if not str(p[7]).startswith('calgary-bridge:')]
