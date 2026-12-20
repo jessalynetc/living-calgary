@@ -8,6 +8,7 @@
 - Opening view set in `cities/calgary/city.json`; credits list the new City layers.
 - Owner-approved engine changes: opt-in `min_height` (Plus 15 drawn raised), opt-in height cap up to 255 m, edge fog scaled to the frame. Tile culling relative to ground for high-altitude cities (owner-confirmed; **candidate to contribute back upstream**). Boston/Seattle paths unchanged. Citywide 2B estimates and prerequisites in doc 10.
 - Plus 15 look set to glass (LC-046); opening view corrected to face north-east toward YYC; engine-change ledger added (`ENGINE-CHANGE-LEDGER.md`).
+- Engine E6: legend wording per city; Calgary legend says "Scheduled, not live". Opening view A/B candidates for the owner (B default, pending). `UPSTREAM-FEEDBACK.md` drafted (not sent).
 
 ## Phase 0A — 2026-12-19
 

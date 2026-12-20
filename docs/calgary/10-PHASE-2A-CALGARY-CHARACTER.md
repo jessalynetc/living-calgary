@@ -10,10 +10,10 @@ Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC�
 |---|---|---|---|
 | T1 Plus 15 | Done | 85 walkways drawn raised: base at the posted clearance, 3.5 m deep (ESTIMATE). The 64 duplicates that blocked streets are removed. Hover shows "Plus 15 skywalk network — City of Calgary". Look: **A glass** (owner, LC-046). Dedicated night "glowing walkway" look moved to P1 | [A day](screenshots/p2a-p15-a-glass-day.png), [A night](screenshots/p2a-p15-a-glass-night.png), [both options](screenshots/p2a-p15-options.png) |
 | T2 River pathways + bridges | Done | 292 City pathway segments (16.4 km) fill gaps in OSM, which has priority. 5 pedestrian bridges labelled. 0 segments in the water | [river pathways](screenshots/p2a-river-pathways.png), [river after fog fix](screenshots/p2a-river-fogscaled.png) |
-| T3 CTrain timetable estimate | Partial | Built city-locally and stays P0: 4,111 trips, holiday calendar, ~21 trains at midday. Hover label and About say "Scheduled, not live". Runs with all networks down (test). **Gap:** the legend row is the engine's fixed text "Scheduled — published, not confirmed" (`web/src/ui/app.ts`); changing it is an engine change, pending the owner | [CTrains on the line](screenshots/p2a-ctrain-scheduled.png), [About](screenshots/p2a-about.png) |
-| T4 Opening view | Done | `cities/calgary/city.json` `view.open` az 35: the skyline from the south-west, looking north-east across downtown and the Bow toward YYC, with sky at the top where aircraft come in. (The first version, az 215, actually looked south-west; corrected.) | [opening view](screenshots/p2a-open-toward-yyc.png) |
+| T3 CTrain timetable estimate | Done | Built city-locally and stays P0: 4,111 trips, holiday calendar, ~21 trains at midday, runs with all networks down (test). "Scheduled, not live" in the hover label, About **and the legend** (engine E6, LC-047) | [CTrains on the line](screenshots/p2a-ctrain-scheduled.png), [legend and About](screenshots/p2a-legend-scheduled.png) |
+| T4 Opening view | Partial: owner to choose (LC-048) | Two candidates. **A**: the skyline as the subject, seen from the north across the Bow and Prince's Island (az 160). **B**: north-east over downtown toward YYC (az 35), which the agent set without approval. B stays the default until the owner chooses. In A the frame's south-east corner shows a little of the sea plane at the edge (see UPSTREAM-FEEDBACK 7) | [A vs B](screenshots/p2a-open-A-vs-B.png), [A](screenshots/p2a-open-A-skyline.png), [B](screenshots/p2a-open-B-toward-yyc.png) |
 | T5 Citywide pre-check | Done (recommendation only) | Estimate table and 2B prerequisites below, all ESTIMATE | — |
-| Haze (carried over from Phase 1.2) | Done | Edge fog scales with the frame (LC-043); tile culling fix for high-altitude cities (LC-045, owner-confirmed). Every engine change is listed in [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md) | [before](screenshots/p2a-open-chosen.png), [after](screenshots/p2a-open-fogscaled.png) |
+| Haze (carried over from Phase 1.2) | Done | Edge fog scales with the frame (LC-043); tile culling fix for high-altitude cities (LC-045, owner-confirmed). Every engine change is listed in [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md); upstream notes in [UPSTREAM-FEEDBACK](UPSTREAM-FEEDBACK.md) (draft, not sent) | [before](screenshots/p2a-open-chosen.png), [after](screenshots/p2a-open-fogscaled.png) |
 
 ## T1 — Plus 15 network
 
@@ -59,7 +59,7 @@ ESTIMATE/limitations: delays, short turns and disruptions are not shown; GTFS sh
 
 ## T4 — Opening view
 
-`view.open` = `{x:-300, z:200, dist:2400, az:35, tilt:22}` (phone: dist 3000, tilt 24): looking north-east over downtown and the Bow toward YYC, where aircraft enter from the edge. The first setting (az 215) looked south-west; corrected after the fog fix made it visible ([new](screenshots/p2a-open-toward-yyc.png)). [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
+`view.open` = `{x:-300, z:200, dist:2400, az:35, tilt:22}` (phone: dist 3000, tilt 24): looking north-east over downtown and the Bow toward YYC, where aircraft enter from the edge. The first setting (az 215) looked south-west; corrected after the fog fix made it visible ([B](screenshots/p2a-open-B-toward-yyc.png)); the owner chooses between A and B (LC-048). [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
 
 ## Haze verdict (Phase 1.2 T3)
 
