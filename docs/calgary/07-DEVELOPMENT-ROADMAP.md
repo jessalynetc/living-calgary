@@ -42,6 +42,8 @@ All milestones after Phase 0A are **proposed**. Dependencies include the precedi
 - **Agent responsibilities:** Codex city configuration/bake/geometry; Claude city feeds/tests/integrity review; owner directs visual/product acceptance. Separate branches and interfaces prevent concurrent edits to shared engine files.
 - **Owner gate:** accept the minimum city and approve enrichment priorities. Public deployment remains a separate approval.
 
+> Citywide expansion note (LC-024): the OSM API is only fit for Downtown + Beltline. Before a citywide bake, decide whether to allow `download.geofabrik.de` (Alberta extract) or another bulk OSM source.
+
 ## Phase 2 — Calgary-specific data enrichment
 
 - **Objective:** add selected civic, mobility and environmental depth with provenance.

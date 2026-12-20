@@ -7,20 +7,89 @@
   "description": "A small model of Calgary's core, Downtown and the Beltline, kept moving by open city data.",
   "tz": "America/Edmonton",
   "units": "metric",
-  "center": { "lat": 51.0445, "lon": -114.067 },
-  "bounds": { "south": 51.028, "west": -114.1, "north": 51.061, "east": -114.034 },
+  "center": {
+    "lat": 51.0445,
+    "lon": -114.067
+  },
+  "bounds": {
+    "south": 51.028,
+    "west": -114.1,
+    "north": 51.061,
+    "east": -114.034
+  },
   "transit": [
-    { "id": "calgarytransit", "name": "Calgary Transit", "vehicles": "https://data.calgary.ca/download/am7c-qe3u/application%2Foctet-stream", "gtfs": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed" }
+    {
+      "id": "calgarytransit",
+      "name": "Calgary Transit",
+      "vehicles": "https://data.calgary.ca/download/am7c-qe3u/application%2Foctet-stream",
+      "gtfs": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed"
+    }
   ],
   "view": {
-    "open": { "x": 0, "z": 300, "dist": 2600, "az": 20, "tilt": 32 },
-    "openPhone": { "x": 0, "z": 300, "dist": 3400, "az": 20, "tilt": 34 }
+    "open": {
+      "x": 0,
+      "z": 300,
+      "dist": 2600,
+      "az": 20,
+      "tilt": 32
+    },
+    "openPhone": {
+      "x": 0,
+      "z": 300,
+      "dist": 3400,
+      "az": 20,
+      "tilt": 34
+    }
   },
   "places": [
-    ["Centre", { "x": 0, "z": 0, "dist": 2200, "az": 20, "tilt": 36 }],
-    ["Downtown and Beltline", { "x": 0, "z": 0, "dist": 5200, "az": 0, "tilt": 50 }]
+    [
+      "Centre",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 2200,
+        "az": 20,
+        "tilt": 36
+      }
+    ],
+    [
+      "Downtown and Beltline",
+      {
+        "x": 0,
+        "z": 0,
+        "dist": 5200,
+        "az": 0,
+        "tilt": 50
+      }
+    ]
   ],
   "text": {
-    "standing": "An independent experiment. Not affiliated with or endorsed by the City of Calgary, Calgary Transit or Environment and Climate Change Canada. Not for navigation, safety or travel decisions. Weather is observed at Calgary Int'l (8.6 km NE of the centre)."
+    "standing": "An independent experiment. Not affiliated with or endorsed by the City of Calgary, Calgary Transit or Environment and Climate Change Canada. Not for navigation, safety or travel decisions. Weather is observed at Calgary Int'l (8.6 km NE of the centre).",
+    "credits": [
+      "Map: © ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      " (streets, parks, CTrain track and stations; ODbL). Water shapes: ",
+      [
+        "Overture Maps Foundation",
+        "https://docs.overturemaps.org/attribution/"
+      ],
+      " (base theme: © OpenStreetMap contributors, ODbL). Buildings, ground elevation and transit: contains information licensed under the ",
+      [
+        "Open Government Licence – City of Calgary",
+        "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa"
+      ],
+      ". Weather: ",
+      [
+        "Environment and Climate Change Canada",
+        "https://eccc-msc.github.io/open-data/en/licence/"
+      ],
+      " (observed at Calgary Int'l, 8.6 km NE). "
+    ],
+    "buildingCore": "Shape and height: City of Calgary 3D Buildings (Open Government Licence – City of Calgary)",
+    "buildingRest": "Footprint: City of Calgary 3D Buildings, or OpenStreetMap where the City has none. Height: City model where known, otherwise estimated",
+    "form": "Buildings and ground are from City of Calgary open data; streets and parks from OpenStreetMap; colours, windows and trees are stylized."
   }
 }
