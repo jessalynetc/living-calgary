@@ -15,3 +15,7 @@ In this cloud container Node's `fetch` ignores the proxy and DNS only resolves h
 
 ## Next (only after owner approval)
 Aircraft source (LC-026); City OGL reply (LC-027); daytime render (wait for daylight; an engine time override would be an engine change).
+
+## Phase 1.2 measurements
+**Aircraft (FACT, 2026-12-20 14:32:53–14:52:39 UTC, 80 snapshots every 15 s, server polling adsb.fi every 5 s):** 6–14 aircraft (median 12) in the feed, 0 errors, all via adsb.fi. Data age at snapshot: median 4.2 s, 95th percentile of per-snapshot maximum 42.8 s. Share of time any aircraft was directly over the Downtown + Beltline box: **0 %**; within the box padded by 0.1° lat / 0.15° lon (≈11 km, includes YYC): **100 %**. ASSUMPTION: YYC approaches and departures pass east and north of the core, so aircraft are seen at the edge of the scene, not over it.
+**Renderer (FACT):** headless Chromium reports `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`: software rendering, no GPU.
