@@ -14,7 +14,11 @@ Status is explicit: **authorized constraint** comes from the owner's Phase 0A br
 | LC-008 | Proposed | `America/Edmonton`, metric display and no marine adapters; owner selects date/time convention and approved Phase 1 moving/natural layers |
 | LC-009 | Proposed | Cloud object artifacts + bounded GIS compute + durable single Node/SQLite host; choose vendor/budget/region only after measured size/runtime and license checks |
 | LC-010 | Proposed | Review existing CI before enabling/modifying; retain offline city matrix, later extend image smoke for Calgary if approved |
-
+| LC-011 | DECISION (owner) | Phase 0B approved; geographic extent Downtown Calgary only. PR #1 (Phase 0A) merged into `main` (87bc045) |
+| LC-012 | ASSUMPTION — pending owner approval | **ASSUMPTION-DT-1** downtown bbox WGS84 S 51.0400 W -114.1000 N 51.0610 E -114.0340 (10.77 km²): DNC, EAU, CHN, DNW, DNE from City Community District Boundaries (`surr-xmvs`) plus margins for Bow north bank and Bow–Elbow confluence. Beltline optional (south 51.0280, 16.93 km²) — owner choice. See [08](08-PHASE-0B-DATA-DISCOVERY.md#1-downtown-extent-proposal--assumption-dt-1-pending-owner-approval) |
+| LC-013 | Executed setup choice | Phase 0B inventory schema v2: per-source `phase0b` block, `metadata_reviewed` and `technically_validated` (all false) kept separate |
+| LC-014 | Executed setup choice (owner-approved in session) | Personal cloud environment `living-calgary` created to reach official provider hosts; Default environment unchanged |
+| LC-015 | OPEN QUESTION | OQ-1: City 3D/DEM metadata PDFs say "All rights reserved … license agreement" while portal says OGL–City of Calgary v2.1; owner to decide whether to seek written clarification before publication |
 ## Separate candidate engine-change ledger
 
 Nothing in this table was implemented or approved. Each needs a minimal reproduction/acceptance test, backward-compatible design, separate PR and owner scope approval. An upstream PR is not authorized by this ledger.
@@ -23,7 +27,7 @@ Nothing in this table was implemented or approved. Each needs a minimal reproduc
 |---|---|---|---|
 | ENG-01 | `web/src/ui/clock.ts:28` names Green/Mattapan in playback; `fleet.ts:101` assumes Boston consist counts | Optional generic route/consist metadata; avoid arbitrary city route names in engine. Alternative: explicitly limit playback/fidelity in first release with owner approval | CTrain actual route IDs, replay fixture and screenshot |
 | ENG-02 | `web/src/engine/sky.ts:52`, City seasons enum only supports north/south/evergreen | Optional phenology/calendar configuration preserving defaults. Alternative: label current seasonal visuals representative | Calgary phenology evidence and approved visual requirements |
-| ENG-03 | `tools/bake/bake.py:151,432,664` clips/casts absolute elevations to int16 at ×16 | Investigate vertical origin/range/format compatibility only if actual chosen region exceeds it. Alternative: restrict approved extent | Real DEM/model extrema and round-trip test |
+| ENG-03 | `tools/bake/bake.py:151,432,664` clips/casts absolute elevations to int16 at ×16 | Investigate vertical origin/range/format compatibility only if actual chosen region exceeds it. Alternative: restrict approved extent | Real DEM/model extrema and round-trip test. 0B metadata: DT-1 z-range 1033.7–1289.4 m, not triggered |
 | ENG-04 | History `FrameRow`/`writeFrame` drops basis/provider metadata and substitutes zero for missing alt/speed | Versioned history serialization preserving unknowns/provenance, migration/replay design. Alternative: disable/limit affected playback until reviewed | Missing-value fixture and city-independent regression plan |
 | ENG-05 | Generic water level heuristics are not a river hydraulic model | Prefer validated city bake geometry; only extend renderer/env model if multiple reach elevations/flow visualization require it. No global tide substitution | Bow/Elbow sample surface/bridge/terrain alignment |
 | ENG-06 | Generic bake worker count minimum four versus two-CPU quota | Optional bounded worker control if measured memory warrants; preserve output compatibility. Alternative: larger GIS compute | Small-run RSS/time by worker count in approved 0C scope |
@@ -31,4 +35,4 @@ Nothing in this table was implemented or approved. Each needs a minimal reproduc
 
 ## Owner decisions pending
 
-Approve/revise 0A and 0B; prioritize extent and core data; define acceptable geometry/weather estimates; choose source/license/privacy standards for publication; approve any 0C network/tooling/sample/budget changes; later select hosting, retention, style, implementation scope and merge/release gates. No paid service or deployment choice has been made.
+Review 0B results and ASSUMPTION-DT-1 (+Beltline option); approve 0C experiments/downloads/tooling; resolve OQ-1; prioritize extent and core data; define acceptable geometry/weather estimates; choose source/license/privacy standards for publication; approve any 0C network/tooling/sample/budget changes; later select hosting, retention, style, implementation scope and merge/release gates. No paid service or deployment choice has been made.
