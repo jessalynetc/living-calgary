@@ -229,6 +229,20 @@ At Calgary's ~1,040 m, tiles right under or in front of the camera are judged fa
 
 ---
 
+## 14. Fog and atmosphere should be configurable per city
+
+**Problem:** Fog density, fog colour and exposure are the same everywhere. A dry high-altitude city (Calgary, 1,050 m) looks as hazy as a coastal one, and with a small bake frame the fog colour fills the far band, so a neutral grey reads as a grey sky.
+
+**What Calgary did:** E7. `atmosphere: {fog, fogTint, exposure}` in `city.json`, applied after `applySky` by a pure function `applyAtmosphere`; no key means the identical values. Test included.
+
+**Suggested general fix:** Take E7 as is, and later also let a city tune the sky gradient (`KEYS`).
+
+**Risk:** Low (opt-in, tested).
+
+**Commit available:** Yes, the E7 commit.
+
+---
+
 ## Not raised (Calgary-specific)
 
 City licensing, our data sources, aircraft terms, and the container's network setup are ours to handle and aren't included here.

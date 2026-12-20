@@ -134,3 +134,21 @@ Recommendation: 1, then 2, both in `cities/calgary/`, with before/after screensh
 - DECISION: opening view SW2 (see LC-048). Screenshots: `p2a-open-SW1/SW2-chosen/SW3/SW2-phone.png`.
 - P1: tiers for every building (podiums and setbacks) via `--parts` + `min_height`. ESTIMATE, not measured: City 3D models average about 2–3 parts per building, so tiles would grow by about 2–3×, from 4.2 MB to about 8–12 MB, with matching growth in draw calls. Measure with `--parts` before deciding.
 - P2: the Rockies / distant terrain. Not in 2A.
+
+## Haze diagnosis and E7 (LC-052)
+
+Same camera (K2), same build, one change at a time. Software renderer (SwiftShader), 1440×900. Metrics: whole-frame mean brightness and saturation, and brightness contrast (standard deviation) of the far city band. Screenshots: `screenshots/p2a-haze-diagnosis.png`.
+
+| Item | Setting | Brightness | Saturation | Far contrast | Effect |
+|---|---|---|---|---|---|
+| Sun angle | 16:30 live (sun ≈ at the horizon, engine floor 3.2°) | 114 | 0.119 | 14.8 | **Main cause** |
+| Sun angle | Light 12:30 (sun ≈ 15°) | 146 | 0.186 | 25.5 | +56% saturation, +72% contrast |
+| Distance fog | density ×0.5 | 146 | 0.186 | 25.7 | Negligible here (fog starts beyond ≈0.8 × focus distance; the frame is only 4–6 km) |
+| Distance fog | off | 145 | 0.187 | 25.9 | Negligible |
+| Visibility | ECCC sends none (FACT, sources.json), so the 16 km default and haze 0 | — | — | — | None now; the haze term is 0 |
+| Quality tier | SwiftShader → `mini` (no AO/reflections, 1024 shadows) vs forced `high` | 146 | 0.191 | 24.8 | Small: AO adds depth; users with a GPU get `high` |
+| Exposure | ×0.85 / ×1.15 | 138 / 153 | 0.195 / 0.177 | 24.7 / 25.0 | Small; lower exposure keeps a little more colour |
+| Fog colour | neutral grey (0.66, 0.67, 0.68) at noon | — | — | — | Colours the far band at the world edge, which reads as grey sky |
+| Sky gradient | `KEYS` in `sky.ts`: horizon beige at low sun | — | — | — | Upper sky stays beige-grey; **outside E7** |
+
+**ESTIMATE:** in December, most of the "grey" comes from the low winter sun and the sky gradient, not from fog. E7 (fog colour bluer, density 0.6, exposure 0.92) gives a clearer, bluer far band but does not change the upper sky. Before/after: `p2a-e7-before-noon / after-noon / before-dusk / after-dusk.png`.

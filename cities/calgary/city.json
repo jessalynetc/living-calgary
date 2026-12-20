@@ -27,18 +27,18 @@
   ],
   "view": {
     "open": {
-      "x": 718,
-      "z": -96,
-      "dist": 1683,
+      "x": 23,
+      "z": 123,
+      "dist": 2487,
       "az": 254,
-      "tilt": 12
+      "tilt": 6
     },
     "openPhone": {
-      "x": 600,
-      "z": -60,
-      "dist": 2100,
+      "x": 150,
+      "z": 60,
+      "dist": 2900,
       "az": 254,
-      "tilt": 13
+      "tilt": 7
     }
   },
   "places": [
@@ -116,5 +116,14 @@
         "placed from the published timetable (CTrain)"
       ]
     }
+  },
+  "atmosphere": {
+    "fog": 0.6,
+    "fogTint": [
+      0.88,
+      0.97,
+      1.12
+    ],
+    "exposure": 0.92
   }
 }

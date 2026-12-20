@@ -59,3 +59,4 @@ Owner approval and any next-phase work remain pending. Final Git commit identifi
 - Aircraft for personal local use behind `CALGARY_AIRCRAFT_PERSONAL=1`; adsb.lol blocked; adsb.fi credit shown only when on. Decisions LC-029 … LC-032.
 
 - Phase 2A final round: Calgary Tower TIN restored (LC-051, 4 structures only); opening view SW2 from St. Patrick's Island looking SW (LC-048). Boston/Seattle not re-baked; judged from tests only.
+- Phase 2A: opening view K2 (sky behind the skyline); haze diagnosis; E7 per-city atmosphere (LC-052). Sky gradient colours left as an open question.
