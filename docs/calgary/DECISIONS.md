@@ -49,7 +49,8 @@ Status is explicit: **authorized constraint** comes from the owner's Phase 0A br
 | LC-045 | Executed by agent, **confirmed by owner** 2026-12-20 | Engine: tile distance/culling relative to ground for cities > 500 m above sea level; required for LC-043 to work in Calgary |
 | LC-046 | DECISION (owner) | Plus 15 look: **A glass**. Dedicated night glowing-walkway effect deferred to P1 (engine change, not this round) |
 | LC-047 | DECISION (owner) + executed | Engine E6: legend wording configurable per city, default unchanged; Calgary legend reads "Scheduled, not live" |
-| LC-048 | **OPEN — owner to choose** | Opening view. Owner's brief: skyline as the subject, aircraft at the edge. The agent changed it to B (north-east toward YYC, az 35) without approval; B stays the default until the owner picks A (skyline from the north across the Bow, az 160) or B |
+| LC-048 | DECISION (owner) + executed | Opening view: A (skyline as subject), shifted east so the Calgary Tower site is in frame; default A1 `{x:-50, z:-300, dist:2000, az:165, tilt:13}` (phone dist 2400, tilt 15); no sea plane at the edges, no engine change. The agent's earlier unapproved B is replaced |
+| LC-050 | FACT + P1 candidate | Calgary Tower is missing: the City data has it as TIN meshes, which the converter drops. Fix city-locally (read TIN, then tiers via `--parts` + `min_height`); no new engine change. Not done in 2A |
 | LC-049 | DECISION (owner) | `UPSTREAM-FEEDBACK.md` is a draft kept in this repository only; nothing is posted upstream and no one is contacted without the owner's decision |
 | LC-041 | FACT (owner) | Calgary stays on UTC−6 in winter (first year without the change to winter time); the container's time-zone data is correct |
 | LC-040 | FACT | Engine caps building height at 120 m; 36 Calgary towers taller (max 243 m). Raising to 255 m is an engine change: MUST ASK |
@@ -69,4 +70,4 @@ Nothing in this table was implemented or approved. Each needs a minimal reproduc
 
 ## Owner decisions pending
 
-Opening view A or B (LC-048); whether to send any of `UPSTREAM-FEEDBACK.md` (LC-049). Still open: City OGL reply (LC-027), adsb.fi permission for any public use (LC-030), 2B geofabrik/host/storage (LC-024). No paid service or deployment choice has been made.
+Whether to take landmark detail (LC-050) into P1. Owner will review `UPSTREAM-FEEDBACK.md` later; not sent (LC-049). Still open: City OGL reply (LC-027), adsb.fi permission for any public use (LC-030), 2B geofabrik/host/storage (LC-024). No paid service or deployment choice has been made.

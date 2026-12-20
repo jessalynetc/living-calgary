@@ -11,7 +11,7 @@ Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC�
 | T1 Plus 15 | Done | 85 walkways drawn raised: base at the posted clearance, 3.5 m deep (ESTIMATE). The 64 duplicates that blocked streets are removed. Hover shows "Plus 15 skywalk network — City of Calgary". Look: **A glass** (owner, LC-046). Dedicated night "glowing walkway" look moved to P1 | [A day](screenshots/p2a-p15-a-glass-day.png), [A night](screenshots/p2a-p15-a-glass-night.png), [both options](screenshots/p2a-p15-options.png) |
 | T2 River pathways + bridges | Done | 292 City pathway segments (16.4 km) fill gaps in OSM, which has priority. 5 pedestrian bridges labelled. 0 segments in the water | [river pathways](screenshots/p2a-river-pathways.png), [river after fog fix](screenshots/p2a-river-fogscaled.png) |
 | T3 CTrain timetable estimate | Done | Built city-locally and stays P0: 4,111 trips, holiday calendar, ~21 trains at midday, runs with all networks down (test). "Scheduled, not live" in the hover label, About **and the legend** (engine E6, LC-047) | [CTrains on the line](screenshots/p2a-ctrain-scheduled.png), [legend and About](screenshots/p2a-legend-scheduled.png) |
-| T4 Opening view | Partial: owner to choose (LC-048) | Two candidates. **A**: the skyline as the subject, seen from the north across the Bow and Prince's Island (az 160). **B**: north-east over downtown toward YYC (az 35), which the agent set without approval. B stays the default until the owner chooses. In A the frame's south-east corner shows a little of the sea plane at the edge (see UPSTREAM-FEEDBACK 7) | [A vs B](screenshots/p2a-open-A-vs-B.png), [A](screenshots/p2a-open-A-skyline.png), [B](screenshots/p2a-open-B-toward-yyc.png) |
+| T4 Opening view | Done | Owner chose A (skyline as subject) shifted east so the Calgary Tower site is in frame (LC-048). Default **A1** `{x:-50, z:-300, dist:2000, az:165, tilt:13}`, phone `{dist:2400, tilt:15}`: from the north across the Bow and Prince's Island. No sea plane at the edges in A1, A2, A3 or the phone view (checked by eye). Note: the tower itself is missing from the model (see "P1 candidate: landmark detail") | [A1 chosen](screenshots/p2a-open-A1-chosen.png), [A1 phone](screenshots/p2a-open-A1-phone.png), [A2](screenshots/p2a-open-A2.png), [A3](screenshots/p2a-open-A3.png) |
 | T5 Citywide pre-check | Done (recommendation only) | Estimate table and 2B prerequisites below, all ESTIMATE | — |
 | Haze (carried over from Phase 1.2) | Done | Edge fog scales with the frame (LC-043); tile culling fix for high-altitude cities (LC-045, owner-confirmed). Every engine change is listed in [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md); upstream notes in [UPSTREAM-FEEDBACK](UPSTREAM-FEEDBACK.md) (draft, not sent) | [before](screenshots/p2a-open-chosen.png), [after](screenshots/p2a-open-fogscaled.png) |
 
@@ -59,7 +59,7 @@ ESTIMATE/limitations: delays, short turns and disruptions are not shown; GTFS sh
 
 ## T4 — Opening view
 
-`view.open` = `{x:-300, z:200, dist:2400, az:35, tilt:22}` (phone: dist 3000, tilt 24): looking north-east over downtown and the Bow toward YYC, where aircraft enter from the edge. The first setting (az 215) looked south-west; corrected after the fog fix made it visible ([B](screenshots/p2a-open-B-toward-yyc.png)); the owner chooses between A and B (LC-048). [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
+`view.open` = `{x:-300, z:200, dist:2400, az:35, tilt:22}` (phone: dist 3000, tilt 24): looking north-east over downtown and the Bow toward YYC, where aircraft enter from the edge. The first setting (az 215) looked south-west; corrected after the fog fix made it visible ([B](screenshots/p2a-open-B-toward-yyc.png)); the owner then chose A, shifted east (A1, LC-048). [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
 
 ## Haze verdict (Phase 1.2 T3)
 
@@ -106,3 +106,24 @@ Basis: this bake (FACT): frame 17.0 km² inside 24 one-km tiles; tiles 4.0 MB; `
 | Tile selection and culling use height above ground (LC-045) | `web/src/engine/tiles.ts`: tile distance, visibility sphere and mesh culling spheres used sea level; at Calgary's ~1,040 m nearby ground tiles were judged far or out of view, so the sea plane 1 km below showed through (previously hidden by the fog) | only where ground is > 500 m above sea level: identical for Boston and Seattle |
 
 [Opening view after the fog fix](screenshots/p2a-open-fogscaled.png), [river](screenshots/p2a-river-fogscaled.png). Earlier fogged shots are kept for comparison.
+
+## P1 candidate: landmark detail (investigated, nothing changed)
+
+**Calgary Tower: missing, not simplified (FACT).** The City 3D Buildings source has it:
+- STRUCT_ID 1427271, 197.2 m above its ground, with shaft and observation deck;
+- stored as a GEOMETRYCOLLECTION of 1,558 **TIN** triangle meshes.
+
+The Phase 0C converter (`experiments/phase-0c/e1_buildings.py`, reused by the bake recipe) reads geometry through shapely, which can't parse TIN ("Unknown WKB type 16"). It drops the structure as "unreadable geometry", one of the 4 drops counted in `e1_result.json`. What the model shows at the site is the surrounding podium (Tower Centre, 34–39 m) and a small cylinder ([screenshot](screenshots/p2a-calgary-tower-missing.png)). The "Calgary Tower" label comes from OpenStreetMap.
+
+In the bake frame only 4 structures are TIN: Calgary Tower, one 15 m building near Olympic Plaza (STRUCT_ID 6904), and two small 4 m structures. Every other structure is a MULTIPOLYGON and converts.
+
+**Other landmarks:**
+- **The Bow** (STRUCT_ID 1371763, 239.8 m) is present. Its crescent plan survives conversion: 57 vertices, area 0.69 of its convex hull.
+- What is lost for every structure is **height variation inside one structure**. The converter writes one footprint per structure at its maximum roof height (`--parts` was not used), so podiums, setbacks and tiers are pushed up to tower height, and sloped tops are flat. The Bow's curved façade and every tower's crown are lost the same way.
+
+**Possible approaches (none needs a new engine change):**
+1. **Read TIN in the converter.** Convert each TIN to polygons with OGR, e.g. `ogr.ForceToMultiPolygon`, before handing it to shapely. Calgary Tower then comes back as a ~197 m column on its true footprint. City-local, small; the observation deck would still be missing.
+2. **Tiers via `--parts` and `min_height`.** The converter already has a `--parts` mode (one footprint per roof plane). Add each part's bottom height as `min_height`, which the approved E2 honours. Stepped towers keep their podiums, and overhangs like the Calgary Tower deck sit at the right height. City-local; it needs checks for part count (bake size) and slivers.
+3. **Hand-made landmark meshes** (exact Calgary Tower deck, The Bow's curve) would need an engine change: the bake only extrudes footprints and has no custom-mesh path. Not recommended for P1.
+
+Recommendation: 1, then 2, both in `cities/calgary/`, with before/after screenshots and tile-size measurements.
