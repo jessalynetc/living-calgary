@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { CENTER } from '../../../shared/model.ts';
-import { CITY, type City } from '../../../shared/city.ts';
+import { CITY, mergeSkyKeys, type City } from '../../../shared/city.ts';
 import { U } from './env.ts';
 
 const R = Math.PI / 180;
@@ -17,7 +17,7 @@ const S = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(
 
 export interface WeatherLike { tempC?: number; cloud?: number; precipMmH?: number; snowMmH?: number; snowDepthM?: number; visibilityM?: number; windMps?: number; windDir?: number; wx?: string }
 /** A keyframe palette by solar altitude, then bent by the actual weather. */
-const KEYS: { a: number; sun: number[]; sky: number[]; gnd: number[]; hor: number[]; zen: number[] }[] = [
+const KEYS0: { a: number; sun: number[]; sky: number[]; gnd: number[]; hor: number[]; zen: number[] }[] = [
   { a: -20, sun: [0, 0, 0], sky: [0.014, 0.021, 0.042], gnd: [0.016, 0.014, 0.016], hor: [0.020, 0.026, 0.046], zen: [0.004, 0.008, 0.020] },
   { a: -11, sun: [0, 0, 0], sky: [0.024, 0.035, 0.070], gnd: [0.024, 0.023, 0.032], hor: [0.060, 0.064, 0.115], zen: [0.012, 0.022, 0.058] },
   { a: -5, sun: [0.10, 0.055, 0.07], sky: [0.085, 0.115, 0.215], gnd: [0.05, 0.043, 0.055], hor: [0.46, 0.27, 0.25], zen: [0.05, 0.09, 0.22] },
@@ -27,6 +27,8 @@ const KEYS: { a: number; sun: number[]; sky: number[]; gnd: number[]; hor: numbe
   { a: 28, sun: [2.95, 2.48, 1.92], sky: [0.38, 0.46, 0.56], gnd: [0.27, 0.245, 0.215], hor: [0.80, 0.85, 0.88], zen: [0.28, 0.51, 0.77] },
   { a: 60, sun: [2.7, 2.46, 2.1], sky: [0.45, 0.55, 0.66], gnd: [0.30, 0.28, 0.25], hor: [0.78, 0.86, 0.92], zen: [0.26, 0.50, 0.78] },
 ];
+/* E8: a city's own sky colours, if its city.json sets `sky` */
+const KEYS = mergeSkyKeys(KEYS0, CITY.sky);
 export interface SkyState { alt: number; night: number; sunAlt: number; phase: number }
 export function applySky(ms: number, w: WeatherLike, season: { leaf: number; autumn: number; spring: number; grass: number; snow: number; wet: number }): SkyState {
   const { sun, moon, illum, phase } = sunMoon(ms), a = sun.alt; let i = 0; while (i < KEYS.length - 2 && KEYS[i + 1].a < a) i++;

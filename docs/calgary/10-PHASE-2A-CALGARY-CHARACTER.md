@@ -152,3 +152,44 @@ Same camera (K2), same build, one change at a time. Software renderer (SwiftShad
 | Sky gradient | `KEYS` in `sky.ts`: horizon beige at low sun | — | — | — | Upper sky stays beige-grey; **outside E7** |
 
 **ESTIMATE:** in December, most of the "grey" comes from the low winter sun and the sky gradient, not from fog. E7 (fog colour bluer, density 0.6, exposure 0.92) gives a clearer, bluer far band but does not change the upper sky. Before/after: `p2a-e7-before-noon / after-noon / before-dusk / after-dusk.png`.
+
+## E8 — sky colours per city (LC-053)
+
+`sky.keys` in `city.json` replaces the horizon (`hor`), zenith (`zen`) or sky light (`sky`) of an engine keyframe, chosen by its solar altitude. Calgary sets only `hor` and `zen` at −0.5°, 4°, 12° and 28°:
+- **Noon:** clear pale blue at the horizon, deeper blue overhead.
+- **Dusk:** a pink horizon under a blue-violet zenith, not daytime blue.
+
+Saturation was not added: after the sky colours, the sky reads blue at noon and pink-blue at dusk, and the buildings were not the problem. Before and after: `p2a-e8-before-noon / after-noon / before-dusk / after-dusk.png` (K2, Light 12:30 and 16:15, same build except `sky`). The before images already include E7.
+
+## Phase 2A final status (closing)
+
+| Item | Status | Result |
+|---|---|---|
+| T1 Plus 15 | Done | 85 walkways raised with `min_height` (E2), A glass (LC-046), 64 duplicates removed |
+| T2 River pathways + bridges | Done | 292 City segments (16.4 km) fill OSM gaps; 5 pedestrian bridges labelled |
+| T3 CTrain timetable | Done | Scheduled from GTFS, "Scheduled, not live" (E6); runs with all networks down |
+| T4 Opening view | Done | K2 from over St. Patrick's Island looking SW (az 254, tilt 6): river bend in front, skyline and Calgary Tower against the sky (LC-048). Owner will review the screenshot again |
+| T5 Citywide pre-check | Done (estimates only) | Table above; the 2B bake needs owner approval (MUST ASK) |
+| Landmarks | Done for TIN only | Calgary Tower (observation deck) and 3 other TIN structures restored (LC-051) |
+| Haze / sky | Done | Diagnosis (LC-052); E7 atmosphere; E8 sky colours (LC-053) |
+| E1 About text | Done | Default off |
+| E2 `min_height` | Done | Default off |
+| E3 `max_height` up to 255 | Done | Default 120 |
+| E4 Edge fog scales with frame | Done | Frames of 20 km and more unchanged |
+| E5 Culling from the ground | Done | Only where ground > 500 m; upstream candidate |
+| E6 Legend wording | Done | Default off |
+| E7 Atmosphere (fog, fog colour, exposure) | Done | Default off, regression test |
+| E8 Sky keyframe colours | Done | Default off, regression test |
+
+### Moved to P1 / P2
+
+| Item | Where | Note |
+|---|---|---|
+| Visual polish on a real GPU (quality tier `high`, AO, real exposure and colour) | P1 | Owner reviews on their own computer first. All 2A screenshots use SwiftShader on the `mini` tier |
+| Tiers for every building (`--parts` + `min_height`) | P1 | ESTIMATE: tiles 4.2 MB → about 8–12 MB, not measured |
+| Plus 15 night glow | P1 | Engine change (LC-046) |
+| Saturation per city | P1 if needed | Not added in 2A: the sky colours were enough (LC-053) |
+| Calgary Tower antenna (≈22 m, < 2.2 m²) | P1 | Below the bake's 12 m² footprint minimum |
+| Rockies / distant terrain | P2 | Not in 2A |
+| Citywide bake (2B) | 2B, MUST ASK | Host, storage and geofabrik decisions open (LC-024) |
+| Public deployment | Blocked | City OGL in writing (LC-027); adsb.fi permission (LC-030) |

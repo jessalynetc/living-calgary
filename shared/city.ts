@@ -50,6 +50,8 @@ export interface City {
    */
   seasons?: 'north' | 'south' | 'evergreen';
   /** E7: the city's air. Multipliers on the engine's own distance fog (density and haze), its colour, and exposure; left out, the engine's values stand exactly */
+  /** E8: the city's sky. Replaces the horizon, zenith or sky-light colour of an engine keyframe, picked by its solar altitude `a` */
+  sky?: { keys: SkyKey[] };
   atmosphere?: { fog?: number; fogTint?: [number, number, number]; exposure?: number };
   /** how numbers and times are written: "us" (the default) is °F, mph, feet and a 12-hour clock with the month first;
    * "metric" is °C, km/h, metres and a 24-hour clock with the day first. The words stay English either way. */
@@ -130,6 +132,8 @@ export function cityId(): string {
 }
 
 /** Say plainly what is wrong with a city file. */
+/** E8: solar altitudes of the engine's sky keyframes (web/src/engine/sky.ts); a city may replace colours at these only. */
+export const SKY_ALTS = [-20, -11, -5, -0.5, 4, 12, 28, 60];
 export function check(c: any, id: string): City {
   const bad = (m: string): never => { throw new Error(`cities/${id}/city.json: ${m}`); };
   if (!c || typeof c !== 'object') bad('must hold one JSON object');
@@ -158,6 +162,8 @@ export function check(c: any, id: string): City {
   if (tx.creditsIf !== undefined && (typeof tx.creditsIf !== 'object' || Object.values(tx.creditsIf).some((v) => !Array.isArray(v)))) bad('"text.creditsIf" maps feed ids to lists like "credits"');
   const at = c.atmosphere, pos = (v: any, hi: number) => typeof v === 'number' && v > 0 && v <= hi;
   if (at !== undefined && (typeof at !== 'object' || (at.fog !== undefined && !pos(at.fog, 4)) || (at.exposure !== undefined && !pos(at.exposure, 2)) || (at.fogTint !== undefined && !(Array.isArray(at.fogTint) && at.fogTint.length === 3 && at.fogTint.every((v: any) => pos(v, 2)))))) bad('"atmosphere" takes fog (0–4], exposure (0–2] and fogTint [r, g, b] each (0–2]');
+  const rgb = (v: any) => Array.isArray(v) && v.length === 3 && v.every((x: any) => typeof x === 'number' && x >= 0 && x <= 2);
+  if (c.sky !== undefined && !(Array.isArray(c.sky?.keys) && c.sky.keys.every((k: any) => SKY_ALTS.includes(k?.a) && ['hor', 'zen', 'sky'].some((n) => n in k) && Object.keys(k).every((n) => n === 'a' || (['hor', 'zen', 'sky'].includes(n) && rgb(k[n])))))) bad(`"sky.keys" entries take a (one of ${SKY_ALTS.join(', ')}) and hor, zen or sky as [r, g, b] in 0–2`);
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
 }
@@ -184,4 +190,11 @@ export function applyAtmosphere(a: City['atmosphere'], v: Air): Air {
   if (!a) return v;
   const f = a.fog ?? 1, t = a.fogTint ?? [1, 1, 1];
   return { fogDen: v.fogDen * f, haze: Math.min(0.9, v.haze * f), fogCol: [v.fogCol[0] * t[0], v.fogCol[1] * t[1], v.fogCol[2] * t[2]], exposure: v.exposure * (a.exposure ?? 1) };
+}
+
+export interface SkyKey { a: number; hor?: number[]; zen?: number[]; sky?: number[] }
+/** The engine keyframes with the city's colours laid over them. With no `sky` the same array comes back untouched. */
+export function mergeSkyKeys<K extends { a: number; hor: number[]; zen: number[]; sky: number[] }>(keys: K[], sky: City['sky']): K[] {
+  if (!sky) return keys;
+  return keys.map((k) => { const o = sky.keys.find((x) => x.a === k.a); return o ? { ...k, ...(o.hor && { hor: o.hor }), ...(o.zen && { zen: o.zen }), ...(o.sky && { sky: o.sky }) } : k; });
 }

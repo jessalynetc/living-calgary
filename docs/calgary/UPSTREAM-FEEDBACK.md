@@ -235,7 +235,7 @@ At Calgary's ~1,040 m, tiles right under or in front of the camera are judged fa
 
 **What Calgary did:** E7. `atmosphere: {fog, fogTint, exposure}` in `city.json`, applied after `applySky` by a pure function `applyAtmosphere`; no key means the identical values. Test included.
 
-**Suggested general fix:** Take E7 as is, and later also let a city tune the sky gradient (`KEYS`).
+**Suggested general fix:** Take E7 and E8 (per-city sky keyframe colours, `sky.keys`) together. Both are opt-in and tested.
 
 **Risk:** Low (opt-in, tested).
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { aboutText, legendRows, LEGEND_DEFAULT, applyAtmosphere, check } from '../shared/city.ts';
+import { aboutText, legendRows, LEGEND_DEFAULT, applyAtmosphere, check, mergeSkyKeys, SKY_ALTS } from '../shared/city.ts';
 
 // The About paragraph exactly as it read before cities could write their own (kept literal on purpose).
 const BEFORE = (d: string) => `${d} The trains, buses, ferries and planes are real and moving where they were last reported, a few seconds behind. The sun, tide and weather follow the real ones.`;
@@ -38,5 +38,18 @@ describe('About text per city', () => {
     expect(applyAtmosphere({ fog: 4 }, { ...v, haze: 0.5 }).haze).toBe(0.9);
     const base = JSON.parse(readFileSync(new URL('../cities/boston/city.json', import.meta.url), 'utf8'));
     expect(() => check({ ...base, atmosphere: { fog: -1 } }, 'boston')).toThrow(); expect(() => check({ ...base, atmosphere: { fogTint: [1, 1] } }, 'boston')).toThrow();
+  });
+  it('E8: leaves Boston and Seattle sky keyframes exactly as the engine has them', () => {
+    const src = readFileSync(new URL('../web/src/engine/sky.ts', import.meta.url), 'utf8');
+    expect([...src.matchAll(/\{ a: (-?[\d.]+),/g)].map((m) => Number(m[1]))).toEqual(SKY_ALTS);
+    const keys = SKY_ALTS.map((a) => ({ a, sun: [1, 1, 1], sky: [0.1, 0.1, 0.1], gnd: [0, 0, 0], hor: [0.5, 0.5, 0.5], zen: [0.2, 0.3, 0.4] }));
+    for (const id of ['boston', 'seattle']) {
+      const c = JSON.parse(readFileSync(new URL(`../cities/${id}/city.json`, import.meta.url), 'utf8'));
+      expect(c.sky).toBeUndefined(); expect(mergeSkyKeys(keys, c.sky)).toBe(keys);
+    }
+    const m = mergeSkyKeys(keys, { keys: [{ a: 12, hor: [0.7, 0.8, 0.9] }] });
+    expect(m[5].hor).toEqual([0.7, 0.8, 0.9]); expect(m[5].zen).toEqual(keys[5].zen); expect(m[4]).toBe(keys[4]);
+    const base = JSON.parse(readFileSync(new URL('../cities/boston/city.json', import.meta.url), 'utf8'));
+    expect(() => check({ ...base, sky: { keys: [{ a: 13, hor: [1, 1, 1] }] } }, 'boston')).toThrow(); expect(() => check({ ...base, sky: { keys: [{ a: 12, hor: [1, 1] }] } }, 'boston')).toThrow();
   });
 });
