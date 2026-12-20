@@ -37,6 +37,8 @@ Q='$limit=50000&$where=within_box'
 get "https://data.calgary.ca/resource/fu7z-c7ar.geojson?${Q}(polygon,$BOX)" "$G/p2a/fu7z-c7ar.geojson"
 get "https://data.calgary.ca/resource/qndb-27qm.geojson?${Q}(the_geom,$BOX)" "$G/p2a/qndb-27qm.geojson"
 get "https://data.calgary.ca/resource/vchq-db2i.json?\$limit=5000" "$G/p2a/vchq-db2i.json"
+# LC-051: structures stored as TIN meshes (Calgary Tower) cut into raised parts; only those, nothing else
+"$PY" $C/bake/tin_landmarks.py "$G/bld/bld/Buildings_3D.gdb.zip" $BB "$G/p2a/tin.json"
 "$PY" $C/bake/calgary_layers.py "$G" "$G/p2a"
 # Phase 2A T3: CTrain timetable for the scheduled-train feed (not live)
 "$PY" $C/bake/ctrain_schedule.py "$G/misc/gtfs_0.zip" "$ROOT/data/calgary-ctrain.json.gz"

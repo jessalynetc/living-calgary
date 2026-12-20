@@ -18,3 +18,5 @@ Before Boston/Seattle tests, move `web/public/city` aside and back afterwards.
 
 ## Next (only after owner approval)
 Owner choice LC-047; P1: Plus 15 night glow; City OGL reply (LC-027); 2B prerequisites in doc 10.
+
+- Phase 2A final round: Calgary Tower TIN restored (LC-051, 4 structures only); opening view SW2 from St. Patrick's Island looking SW (LC-048). Boston/Seattle not re-baked; judged from tests only.

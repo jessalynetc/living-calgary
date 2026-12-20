@@ -127,3 +127,10 @@ In the bake frame only 4 structures are TIN: Calgary Tower, one 15 m building ne
 3. **Hand-made landmark meshes** (exact Calgary Tower deck, The Bow's curve) would need an engine change: the bake only extrudes footprints and has no custom-mesh path. Not recommended for P1.
 
 Recommendation: 1, then 2, both in `cities/calgary/`, with before/after screenshots and tile-size measurements.
+
+## Phase 2A final round (LC-048 third round, LC-051)
+
+- FACT: Calgary Tower is restored, observation deck included (`screenshots/p2a-calgary-tower-restored.png`). Method 1 (read the TIN) plus method 2 (parts with base heights), applied only to the 4 TIN structures in the frame. Tiles grew from about 4.0 MB to 4.2 MB, which includes Plus 15.
+- DECISION: opening view SW2 (see LC-048). Screenshots: `p2a-open-SW1/SW2-chosen/SW3/SW2-phone.png`.
+- P1: tiers for every building (podiums and setbacks) via `--parts` + `min_height`. ESTIMATE, not measured: City 3D models average about 2–3 parts per building, so tiles would grow by about 2–3×, from 4.2 MB to about 8–12 MB, with matching growth in draw calls. Measure with `--parts` before deciding.
+- P2: the Rockies / distant terrain. Not in 2A.

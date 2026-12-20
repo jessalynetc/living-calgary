@@ -38,8 +38,12 @@ feats = json.load(open(f'{P}/fu7z-c7ar.geojson'))['features']; est = 0
 for i, f in enumerate(feats):
     c = clr(f['properties']); est += c is None; c = c or 4.6
     con.execute("insert into w values (?,?,?,?,?,?)", [f'calgary-plus15:{i}', c + 3.5, c, 'Plus 15 skywalk network — City of Calgary', 'plus15', shapely.geometry.shape(f['geometry']).wkb])
+# TIN structures the converter dropped (Calgary Tower and 3 small ones), as raised parts from tin_landmarks.py (LC-051)
+tin = json.load(open(f'{P}/tin.json'))['rows'] if os.path.exists(f'{P}/tin.json') else []
+for r in tin: con.execute("insert into w values (?,?,?,?,?,?)", [r['id'], r['height'], r['min_height'], None, None, bytes.fromhex(r['wkb'])])
 con.execute(f"copy (select * from '{orig}' where id not in (select id from d) union all by name select * from w) to '{bp}' (format parquet)")
 rep['plus15'] = {'polygons': len(p15), 'skywalk_blocks_removed_from_buildings': len(drop), 'walkways_added_raised': len(feats), 'clearance_estimated': est, 'deck_depth_m_estimate': 3.5}
+rep['tin_structures'] = {'parts_added': len(tin), 'structures': sorted({r['id'].split(':')[1] for r in tin})}
 # ---- 2. City pathways into the road layer
 L = pickle.load(open(f'{G}/osm/layers.pkl', 'rb'))
 L.setdefault('_osm_roads', list(L['road'])); L['road'] = list(L['_osm_roads']); L['poi'] = [p for p in L['poi'] if not str(p[7]).startswith('calgary-bridge:')]
