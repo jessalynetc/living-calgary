@@ -1,0 +1,20 @@
+{
+ "building.parquet": {
+  "query": "select height, num_floors, min_height, roof_shape, subtype, class, has_parts, name, wkb from '<file>'",
+  "rows": 13281,
+  "wkb_decoded": 13281,
+  "valid": 13281,
+  "polygonal": 13281,
+  "area_lt_12m2_skipped_by_bake": 14,
+  "height_gt_2": 13278
+ },
+ "building_parts.parquet": {
+  "query": "select height, num_floors, min_height, roof_shape, subtype, class, has_parts, name, wkb from '<file>'",
+  "rows": 37669,
+  "wkb_decoded": 37669,
+  "valid": 37300,
+  "polygonal": 37669,
+  "area_lt_12m2_skipped_by_bake": 9793,
+  "height_gt_2": 37610
+ }
+}

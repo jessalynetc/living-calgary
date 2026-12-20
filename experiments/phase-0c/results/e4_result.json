@@ -1,0 +1,125 @@
+{
+ "bbox": [
+  51.028,
+  -114.1,
+  51.061,
+  -114.034
+ ],
+ "centre": [
+  51.0445,
+  -114.06700000000001
+ ],
+ "radius_km": 25,
+ "bytes_total": 3219830,
+ "stations": [
+  {
+   "collection": "swob-stations",
+   "msc_id": "3031094",
+   "name": "CALGARY INT'L CS",
+   "provider": "MSC",
+   "network": "CA",
+   "iata_id": "CPCI",
+   "distance_km_from_bbox_centre": 8.58,
+   "inside_bbox": false,
+   "elev_m": 1082.87,
+   "sample_records": 362,
+   "sample_window_utc": "2026-12-19T20:52:03Z/2026-12-20T02:52:03Z",
+   "distinct_obs_times": 356,
+   "interval_min_median": 1.0,
+   "interval_min_max": 2.0,
+   "latest_obs_utc": "2026-12-20T02:50:00.000Z",
+   "field_completeness": {
+    "temperature": 1.0,
+    "humidity": 1.0,
+    "wind_speed": 1.0,
+    "wind_dir": 0.884,
+    "pressure": 1.0,
+    "precip_1h": 1.0,
+    "snow_depth": 1.0,
+    "visibility": 0.0
+   }
+  },
+  {
+   "collection": "swob-stations",
+   "msc_id": "3031092",
+   "name": "Calgary International",
+   "provider": "NAV CANADA",
+   "network": "NC-HWOS",
+   "iata_id": "CYYC",
+   "distance_km_from_bbox_centre": 9.47,
+   "inside_bbox": false,
+   "elev_m": 1099.1,
+   "sample_records": 6,
+   "sample_window_utc": "2026-12-19T20:52:03Z/2026-12-20T02:52:03Z",
+   "distinct_obs_times": 6,
+   "interval_min_median": 60.0,
+   "interval_min_max": 60.0,
+   "latest_obs_utc": "2026-12-20T02:00:00.000Z",
+   "field_completeness": {
+    "temperature": 1.0,
+    "humidity": 1.0,
+    "wind_speed": 1.0,
+    "wind_dir": 1.0,
+    "pressure": 1.0,
+    "precip_1h": 0.0,
+    "snow_depth": 0.0,
+    "visibility": 1.0
+   }
+  },
+  {
+   "collection": "swob-stations",
+   "msc_id": "3031875",
+   "name": "COP UPPER",
+   "provider": "MSC",
+   "network": "CA",
+   "iata_id": "CWDU",
+   "distance_km_from_bbox_centre": 11.42,
+   "inside_bbox": false,
+   "elev_m": 1236.2,
+   "sample_records": 6,
+   "sample_window_utc": "2026-12-19T20:52:03Z/2026-12-20T02:52:03Z",
+   "distinct_obs_times": 6,
+   "interval_min_median": 60.0,
+   "interval_min_max": 60.0,
+   "latest_obs_utc": "2026-12-20T02:00:00.000Z",
+   "field_completeness": {
+    "temperature": 1.0,
+    "humidity": 1.0,
+    "wind_speed": 1.0,
+    "wind_dir": 1.0,
+    "pressure": 0.0,
+    "precip_1h": 1.0,
+    "snow_depth": 0.0,
+    "visibility": 0.0
+   }
+  },
+  {
+   "collection": "swob-stations",
+   "msc_id": "3031109",
+   "name": "Calgary/Springbank",
+   "provider": "NAV CANADA",
+   "network": "NC-AWOS",
+   "iata_id": "CYBW",
+   "distance_km_from_bbox_centre": 22.29,
+   "inside_bbox": false,
+   "elev_m": 1200.9,
+   "sample_records": 6,
+   "sample_window_utc": "2026-12-19T20:52:03Z/2026-12-20T02:52:03Z",
+   "distinct_obs_times": 6,
+   "interval_min_median": 60.0,
+   "interval_min_max": 60.0,
+   "latest_obs_utc": "2026-12-20T02:00:00.000Z",
+   "field_completeness": {
+    "temperature": 1.0,
+    "humidity": 1.0,
+    "wind_speed": 1.0,
+    "wind_dir": 1.0,
+    "pressure": 1.0,
+    "precip_1h": 1.0,
+    "snow_depth": 0.0,
+    "visibility": 1.0
+   }
+  }
+ ],
+ "open_meteo": "not sampled: API host api.open-meteo.com is not on the environment allowlist (owner approval required to add)"
+}

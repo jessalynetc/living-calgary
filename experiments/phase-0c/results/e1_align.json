@@ -1,0 +1,33 @@
+{
+ "bbox": [
+  51.028,
+  -114.1,
+  51.061,
+  -114.034
+ ],
+ "footprints_3d": 13281,
+ "roof_outlines_official": 14533,
+ "matched": 12799,
+ "unmatched_3d": 482,
+ "match_rate": 0.9637,
+ "iou": {
+  "p10": 0.49725179355869803,
+  "p50": 0.6985170609634024,
+  "p90": 0.8275536069792149,
+  "share_ge_0.5": 0.8981951714977733,
+  "share_ge_0.8": 0.1596999765606688
+ },
+ "centroid_offset_m": {
+  "p50": 1.2467551877891003,
+  "p90": 2.600115373980809,
+  "p99": 27.42324908898998,
+  "share_le_1m": 0.04281584498788968,
+  "share_le_2m": 0.8805375419954684
+ },
+ "median_shift_to_official_m": {
+  "dx_east": -0.9921099710522867,
+  "dy_north": 0.7251879957627807
+ },
+ "buildings_file": "building.parquet",
+ "note": "Many-to-one/one-to-many splits between datasets lower IoU without implying misalignment; offsets measure centroid shift of best overlap."
+}
