@@ -1,0 +1,4 @@
+{
+  "osm": "openstreetmap-api-bbox",
+  "gtfs": ["https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed"]
+}

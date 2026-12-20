@@ -62,3 +62,31 @@ Preinstalled dependencies and Boston tiles were used. No Calgary endpoints, GIS 
 | Credential scan (grep for key/token/password/AKIA patterns) | No matches; signed S3 redirect URLs were not recorded |
 | `npm run typecheck` | **Not passable in this environment**: `error TS2688: Cannot find type definition file for 'node'` — `node_modules` absent in fresh container; installing dependencies is out of scope. No source code changed. |
 | `npm test` | **Not run**: `sh: 1: vitest: not found` (same cause) |
+
+# Vibe Coding usage — Phase 0C
+
+| Metric | Actual value / availability |
+|---|---|
+| Coding agent / model | Claude Code (cloud); `claude-opus-5-5` per session metadata |
+| Sub-agents | 0 |
+| User prompts | 1 Phase 0C brief + 2 "continue" after interruptions |
+| Tokens | Unavailable to the agent |
+| Installs | apt: gdal-bin, python3-gdal, proj-bin, python3-pyproj, python3-numpy, time; pip (venv `.geo/venv-0c`): shapely, duckdb, numpy<2, scipy<1.14, rasterio, mapbox_earcut, pillow, requests, gtfs-realtime-bindings (versions in DECISIONS LC-018); `npm ci` |
+| Downloads | 368.8 MB Multipatch GDB; 11.2 MB DEM (compressed, range reads); 21.6 MB static GTFS; 30 × ~11.7 KB vehicle positions; 0.8 MB trip updates; 9.4 MB roof outlines; 0.1 MB city boundary; 60 KB Terrarium; ~3.3 MB SWOB/station JSON |
+| Environment changes | None (existing `living-calgary` allowlist sufficed) |
+| Bakes / deployments / `cities/calgary/` / engine edits | 0 / 0 / not created / none |
+
+## Phase 0C validation
+
+| Check | Result |
+|---|---|
+| `npm ci` | exit 0 (lockfile unchanged) |
+| Boston `npm run typecheck` / `npm test` / `npm run build` | pass / 6 files, 64 passed + 4 skipped / pass |
+| Seattle `CITY=seattle` typecheck / test / build | pass / 5 files, 54 passed + 2 skipped / pass |
+| Skips | baked-tile tests (`describe.skipIf(!existsSync(meta.json))`); no `web/public/city` in this container. 0A's 68 Boston passes ran with supplied Boston tiles, so this is an environment difference, not a regression |
+| JSON parse (`preliminary-sources.json`, `manifest.json`, `results/*.json`) | pass |
+| Local doc links in changed Markdown | pass (0 broken) |
+| Credentials scan of staged diff (AKIA, X-Amz-Signature, api_key/password/secret/bearer) | no matches |
+| Raw data in diff | none: no .zip/.tif/.parquet/.pb/.asc/.geojson/.gdb, no file >200 KB; only scripts, manifest, aggregate results JSON (44 KB) and docs |
+| Diff scope | `docs/calgary/` + `experiments/phase-0c/` only |
+| Re-run after final edits | Boston typecheck pass, 64 passed + 4 skipped; Seattle typecheck pass, 54 passed + 2 skipped |

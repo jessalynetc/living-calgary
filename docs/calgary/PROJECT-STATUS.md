@@ -1,22 +1,29 @@
 # Project status
 
-**Phase:** 0B (Downtown Calgary data discovery) — metadata discovery complete, awaiting owner review. **Owner approval:** Phase 0B approved (extent: Downtown only); 0B results pending review. **Next authorized phase:** none — Phase 0C is not started.
+**Phase:** 0C (API and GIS technical validation, Downtown + Beltline) — experiments complete, awaiting owner review. **Next authorized phase:** none — Phase 1 not started.
 
 ## Phase history
 
-- **Phase 0A** — merged into `main` via [PR #1](https://github.com/jessalynetc/living-calgary/pull/1) (merge commit `87bc045`). This corrects the earlier "draft/unmerged" wording.
-- **Phase 0B** — branch `discovery/phase-0b` from `87bc045`; delivered as a draft PR (see [handoff](HANDOFF.md)).
+- **0A** — merged to `main` via PR #1 (`87bc045`).
+- **0B** — draft [PR #2](https://github.com/jessalynetc/living-calgary/pull/2) (`discovery/phase-0b`, `c46d03b`), **unmerged** at 0C start.
+- **0C** — branch `validation/phase-0c` from `discovery/phase-0b`; draft PR targets `discovery/phase-0b` (LC-021).
 
-## Phase 0B results
+## Phase 0C results ([09](09-PHASE-0C-VALIDATION.md))
 
-- [08-PHASE-0B-DATA-DISCOVERY.md](08-PHASE-0B-DATA-DISCOVERY.md): downtown extent proposal (ASSUMPTION-DT-1, 10.77 km²), layer→source map, licence summary, gaps, ranked 0C plan.
-- [preliminary-sources.json](preliminary-sources.json) schema v2: 36 sources — 24 `metadata_reviewed`, 1 `gap`, 11 out of 0B scope; 0 `technically_validated`. Plus 7 data-level gaps listed in 08 §4.
-- Key facts: City 3D buildings are available as Multipatch FGDB (0.35 GB citywide); City 3D and DEM are EPSG:3776 / **CGVD28** (GSD95); 8,589 3D structures and 9,588 roof outlines in DT-1; downtown z-range 1033.7–1289.4 m (within the int16 bake limit); WSC 05BH004 sits inside DT-1 but uses an **assumed datum**; there is no ECCC weather station inside DT-1.
+| Exp | Result |
+|---|---|
+| E1 3D buildings → engine schema | PASS — 13,281 structures, roof z to 1289.40 m, 2 unreadable, 385 repaired, 100 % bake-SQL readable; ~1.2 m systematic offset vs roof outlines (OPEN QUESTION) |
+| E2 DEM + datum | PASS — 11.2 MB transfer; CGVD28 1036–1099 m; base-vs-DEM median +0.03 m, 92.8 % within ±0.3 m; no CGVD2013 conversion needed for v1 |
+| E3 CTrain in GTFS-rt | FAIL for CTrain (0 rail vehicles in 30 polls; buses 100 % joined); CTrain present only in Trip Updates (predictions) |
+| E4 Weather | PARTIAL — nearest station 8.6 km (1-min cadence), none in extent |
+| E5 Resources | Measured per experiment; citywide E1 measured directly; DEM/tile figures ESTIMATE |
 
-## Blocks and open risks
+Regression: Boston and Seattle typecheck/test/build pass after `npm ci` (see [usage](VIBE-CODING-USAGE.md#phase-0c-validation)).
 
-Licence conflict between the portal OGL v2.1 and the "All rights reserved" notice in the 3D/DEM metadata PDFs (OQ-1). The river water-surface source is missing. The Multipatch conversion toolchain and the vertical datum chain are untested. CTrain presence in GTFS-RT is unknown. Network access to the provider hosts required a new personal environment `living-calgary` (owner-approved in-session). Unapproved: estimated geometry, engine changes, compute/storage budget, deployment.
+## Open risks
+
+LC-019 licence conflict (OGL vs "All rights reserved") — re-evaluate before deployment. CTrain has no observed positions. Engine terrain path is Terrarium-only at a 31.25 m grid (ENG-09). The layer CRS is declared WGS84 vs NAD83 in the metadata.
 
 ## Approval gate
 
-Owner reviews Phase 0B, approves or revises ASSUMPTION-DT-1 (and the Beltline option), and decides on the 0C experiments, their download ceilings and tooling. Stop here.
+Owner chooses Phase 1 layers, CTrain approach (scheduled / estimated / omit), fallback policy, engine-change scope (ENG-08–12) and whether to create `cities/calgary/`. Stop here.

@@ -5,7 +5,7 @@
   "prepared_on": "2026-12-19",
   "source_count": 36,
   "unknown_value_policy": "Unknown values remain null. Candidate labels and hypotheses are not confirmed source metadata.",
-  "validation_note": "No source is technically validated. No data files downloaded; only metadata JSON, two metadata PDFs, licence pages and SODA count/extent aggregates.",
+  "validation_note": "Phase 0C: technical validation results per source in phase0c blocks; raw data not committed.",
   "sources": [
     {
       "source_id": "calgary-3d-buildings",
@@ -81,7 +81,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E1",
+        "validated_on": "2026-12-20",
+        "evidence": "Multipatch FGDB (layer Buildings3D_2023January3) read with GDAL OpenFileGDB 3.8.4; converted to engine building schema; downtown+Beltline counts/heights/validity/alignment measured. Layer CRS declared WGS84-3TM vs PDF NAD83-3TM (OPEN QUESTION).",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-building-footprints",
@@ -152,7 +160,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E1b",
+        "validated_on": "2026-12-20",
+        "evidence": "SODA GeoJSON within_box fetch (14,533 roof outlines) used as independent alignment reference.",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-dem",
@@ -226,7 +242,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E2",
+        "validated_on": "2026-12-20",
+        "evidence": "12 ATS-section ASCII grids range-read from official zip (11.2 MB compressed); CGVD28 range 1036.02-1099.13 m; base-vs-DEM offsets measured.",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-community-boundaries",
@@ -505,7 +529,11 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase0c": {
+        "result": "non_goal_v1",
+        "note": "DECISION LC-020: no river water surface / water level in v1; gauge datum mapping deferred to Future Work."
+      }
     },
     {
       "source_id": "openstreetmap",
@@ -711,7 +739,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E3",
+        "validated_on": "2026-12-20",
+        "evidence": "CT_GTFS.zip parsed: routes/trips/calendar; America/Edmonton; 4 rail route ids (Red 201, Blue 202).",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-vehicle-positions",
@@ -782,7 +818,16 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase0c": {
+        "result": "partial",
+        "experiment": "E3",
+        "validated_on": "2026-12-20",
+        "evidence": "Feed decodes and joins 100% to static trips, but contains buses only (0 CTrain across the sampling window) and no per-vehicle timestamps.",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/",
+        "note": "Not marked technically_validated: required CTrain coverage absent."
+      }
     },
     {
       "source_id": "calgary-trip-updates",
@@ -852,7 +897,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E3b",
+        "validated_on": "2026-12-20",
+        "evidence": "One-shot decode: 900 trip updates incl. 31 CTrain (route_type 0); predictions, not positions.",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-service-alerts",
@@ -1079,7 +1132,15 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E4",
+        "validated_on": "2026-12-20",
+        "evidence": "SWOB real-time sampled for 4 stations; nearest CALGARY INT'L CS 8.58 km from bbox centre, 1-min cadence.",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "wsc-water",
@@ -1151,7 +1212,11 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase0c": {
+        "result": "non_goal_v1",
+        "note": "DECISION LC-020: no river water surface / water level in v1; gauge datum mapping deferred to Future Work."
+      }
     },
     {
       "source_id": "open-meteo",
@@ -1220,7 +1285,11 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase0c": {
+        "result": "not_tested",
+        "note": "API host api.open-meteo.com not on environment allowlist; owner approval needed."
+      }
     },
     {
       "source_id": "alberta-environmental-monitoring",
@@ -1713,7 +1782,15 @@
         }
       ],
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": true,
+      "phase0c": {
+        "result": "pass",
+        "experiment": "E5",
+        "validated_on": "2026-12-20",
+        "evidence": "Underlying dataset erra-cqp9 GeoJSON; area 852.64 km2 (GRS80 geodesic).",
+        "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
+        "scripts": "experiments/phase-0c/"
+      }
     },
     {
       "source_id": "calgary-street-centreline",
@@ -2151,5 +2228,20 @@
       }
     ],
     "validation_note": "No source is technically validated. No data files downloaded; only metadata JSON, two metadata PDFs, licence pages and SODA count/extent aggregates."
+  },
+  "phase0c": {
+    "updated_on": "2026-12-20",
+    "extent": {
+      "id": "DECISION LC-016",
+      "bbox_wgs84": {
+        "south": 51.028,
+        "west": -114.1,
+        "north": 51.061,
+        "east": -114.034
+      },
+      "area_km2_geodesic": 16.993
+    },
+    "technically_validated_count": 7,
+    "manifest": "experiments/phase-0c/manifest.json"
   }
 }

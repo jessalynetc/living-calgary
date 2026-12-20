@@ -1,0 +1,78 @@
+{
+  "entries": [
+    {
+      "id": "calgary-dem-2m-ats",
+      "source_url": "https://data.calgary.ca/api/views/eink-tu9p/files/6eacea69-c7bf-487e-8c2d-f16768ffcda4?download=true&filename=Calgary_LIDAR_DEM_2022-2024_2m_split_by_ATS_Sections_csv_asc.zip",
+      "members": [
+        "DEM_LIDAR_2022-2024_2m_S0824015.asc",
+        "DEM_LIDAR_2022-2024_2m_S0924015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1024015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1124015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1424015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1524015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1624015.asc",
+        "DEM_LIDAR_2022-2024_2m_S1724015.asc",
+        "DEM_LIDAR_2022-2024_2m_S2024015.asc",
+        "DEM_LIDAR_2022-2024_2m_S2124015.asc",
+        "DEM_LIDAR_2022-2024_2m_S2224015.asc",
+        "DEM_LIDAR_2022-2024_2m_S2324015.asc"
+      ],
+      "retrieved_utc": "2026-12-20T02:41:08Z",
+      "bytes_uncompressed_members": 71329834,
+      "derived_tif_sha256": "e8b7ce52904054a769ba50bb4da4e11ee486afe05ed9db86963da713e6477ed6",
+      "derived_tif_bytes": 5443666,
+      "licence": "OGL - City of Calgary v2.1 (portal); OPEN RISK: metadata PDF \"All rights reserved\" (LC-018)",
+      "note": "Range-read from the 1,593,508,367-byte zip; full archive NOT downloaded. Compressed bytes transferred not separately metered. Compressed member bytes measured via zip central directory (zip_sizes.py): 11,189,003 for 12 .asc + 12 .prj; plus ~574 header range reads for the section index.",
+      "bytes_compressed_members_transferred": 11189003
+    },
+    {
+      "id": "calgary-roof-outlines-uc4c",
+      "source_url": "https://data.calgary.ca/resource/uc4c-6kbd.geojson?$where=within_box(multipolygon,51.061,-114.1,51.028,-114.034)",
+      "retrieved_utc": "2026-12-20T02:47:30Z",
+      "bytes": 9437643,
+      "sha256": "7e7b853e83f19ce1d3384e65b381e6c43f6afba3a014d45b2054d5aebeeaa2d7",
+      "licence": "OGL - City of Calgary v2.1"
+    },
+    {
+      "id": "aws-terrarium-z13",
+      "source_url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/13/{x}/{y}.png",
+      "tiles": [
+        "1499/2740",
+        "1499/2741",
+        "1500/2740",
+        "1500/2741",
+        "1501/2740",
+        "1501/2741"
+      ],
+      "retrieved_utc": "2026-12-20T02:49:58Z",
+      "bytes": 60466,
+      "licence": "Mapzen/AWS Terrain Tiles (attribution per source list; not re-reviewed in 0C)"
+    },
+    {
+      "id": "calgary-transit-gtfs-static",
+      "source_url": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed",
+      "retrieved_utc": "2026-12-20T02:51:25Z",
+      "bytes": 21592837,
+      "sha256": "a9f5752221b1999b15ecd876f8b5f24d4a04e3c8c48f275162ce79195fb47ba9",
+      "licence": "OGL - City of Calgary v2.1"
+    },
+    {
+      "id": "calgary-3d-buildings-multipatch-gdb",
+      "source_url": "https://data.calgary.ca/api/views/cchr-krqg/files/33eaa584-0e5f-4c70-a093-b222d3077a2f?download=true&filename=Buildings_3D.gdb.zip",
+      "retrieved_utc": "2026-12-20T02:41:33Z",
+      "bytes": 368822316,
+      "sha256": "74dbc282f80cbac347846f6db80520ce6ca6b6a906335b00a03ef58b94380e01",
+      "layer": "Buildings3D_2023January3 (457,474 features; layer CRS declared Calgary_3TM_WGS_1984_W114)",
+      "licence": "OGL - City of Calgary v2.1 (portal); OPEN RISK LC-018: metadata PDF \"All rights reserved\""
+    },
+    {
+      "id": "calgary-city-boundary-erra-cqp9",
+      "source_url": "https://data.calgary.ca/resource/erra-cqp9.geojson",
+      "retrieved_utc": "2026-12-20T02:52:00Z",
+      "bytes": 100852,
+      "sha256": "b50ad8932dbeb1b1fa2c4e4ea4f922619c1143d22c7424f02604ef5e3190ad3f",
+      "licence": "OGL - City of Calgary v2.1",
+      "use": "citywide area for E5 extrapolation"
+    }
+  ]
+}
