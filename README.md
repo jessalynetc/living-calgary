@@ -69,6 +69,10 @@ No keys are needed. `npm run dev` gives hot reload on port 5173.
 **Rebuild the city yourself** instead of downloading it: `npm run bake`. For Boston it fetches OpenStreetMap, Overture, the City's 3D
 scene layer and USGS LiDAR (about 3 GB), and takes about 15 minutes and 10 GB of memory. Needs [uv](https://docs.astral.sh/uv/).
 
+**Calgary** (this fork): `CITY=calgary npm run bake`, then `CITY=calgary npm start`. Aircraft are off by default; for the owner's
+personal, local use only, start with `CALGARY_AIRCRAFT_PERSONAL=1` (adsb.fi terms: personal, non-commercial use). Never set it on a
+public deployment without adsb.fi's written permission. See [docs/calgary/HANDOFF.md](docs/calgary/HANDOFF.md).
+
 **Deploy it** on a small server with Docker and Cloudflare: [docs/DEPLOY.md](docs/DEPLOY.md). Measured: 400 live viewers use under 7% of one
 core and 120 MB of memory.
 

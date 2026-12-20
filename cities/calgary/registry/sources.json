@@ -83,13 +83,22 @@
   {
     "id": "aircraft",
     "name": "Aircraft (ADS-B)",
-    "provider": "adsb.fi / adsb.lol",
-    "category": "extra",
-    "license": "not assessed for Calgary",
+    "provider": "adsb.fi open data",
+    "category": "air",
+    "license": "adsb.fi: \"personal, non-commercial use only\"; \"You must cite adsb.fi and include a link to our home page\". No public deployment without written permission (LC-030).",
     "class": "live",
-    "status": "unavailable",
-    "limitations": "Off until the data terms are confirmed for a public, non-commercial site (adsb.fi: \"personal, non-commercial use only\"; adsb.lol terms unread) and its host is allowlisted (LC-026).",
-    "adapter": "cities/calgary/adapters/extras/off.ts"
+    "status": "needs-key",
+    "limitations": "Off unless CALGARY_AIRCRAFT_PERSONAL=1 (owner personal local use, LC-029). adsb.lol fallback blocked for Calgary. Engine privacy filters apply (military, PIA/LADD, medical, government, unknown rotorcraft withheld).",
+    "adapter": "cities/calgary/adapters/air/aircraft.ts",
+    "docs": "https://github.com/adsbfi/opendata",
+    "endpoint": "https://opendata.adsb.fi/api/v3/lat/{lat}/lon/{lon}/dist/40",
+    "dataType": "readsb JSON",
+    "coverage": "40 NM around the centre (includes YYC)",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "1 request/s (polled every 5 s)",
+    "updateFrequency": "seconds",
+    "observedLatency": null
   },
   {
     "id": "celestrak",
