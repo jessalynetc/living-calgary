@@ -70,6 +70,11 @@ export interface City {
     form?: string;
     /** the Sources paragraph: strings, and [label, address] pairs for links */
     credits?: (string | [string, string])[];
+    /** About's opening paragraph, in place of the description plus the engine's sentence on trains, buses, ferries, planes, sun, tide and weather */
+    about?: string;
+    /** Sentences added to About's opening paragraph, and credits added to Sources, only while the named feed is running (not dormant), by feed id */
+    aboutIf?: Record<string, string>;
+    creditsIf?: Record<string, (string | [string, string])[]>;
     /** who runs this, and what it is not */
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
@@ -142,8 +147,20 @@ export function check(c: any, id: string): City {
   const n = c.newsletter;
   if (n !== undefined && (!web(n?.action) || typeof n.label !== 'string' || !n.label || (n.tag !== undefined && !/^[a-z0-9-]+$/.test(n.tag)) || (n.credit !== undefined && !(Array.isArray(n.credit) && typeof n.credit[0] === 'string' && web(n.credit[1]))))) bad('"newsletter" needs an https "action" and a "label"; "tag" is lowercase letters, digits and hyphens; "credit" is [text, https address]');
   if (c.credit !== undefined && typeof c.credit !== 'boolean') bad('"credit" is true or false');
+  const tx = c.text ?? {};
+  if (tx.about !== undefined && (typeof tx.about !== 'string' || !tx.about.trim())) bad('"text.about" is a sentence or more of text');
+  if (tx.aboutIf !== undefined && (typeof tx.aboutIf !== 'object' || Object.values(tx.aboutIf).some((v) => typeof v !== 'string'))) bad('"text.aboutIf" maps feed ids to sentences');
+  if (tx.creditsIf !== undefined && (typeof tx.creditsIf !== 'object' || Object.values(tx.creditsIf).some((v) => !Array.isArray(v)))) bad('"text.creditsIf" maps feed ids to lists like "credits"');
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
 }
 
 export const CITY: City = read();
+
+/** The engine's own sentence after a city's description in About, used when the city writes no `text.about`. */
+export const ABOUT_DEFAULT = 'The trains, buses, ferries and planes are real and moving where they were last reported, a few seconds behind. The sun, tide and weather follow the real ones.';
+/** About's opening paragraph: the city's own text, or its description plus the engine's sentence; then any sentence for a feed that is running. */
+export function aboutText(text: NonNullable<City['text']>, running: (id: string) => boolean, description = CITY.description): string {
+  const base = text.about ?? `${description} ${ABOUT_DEFAULT}`;
+  return [base, ...Object.entries(text.aboutIf ?? {}).filter(([id]) => running(id)).map(([, t]) => t)].join(' ');
+}
