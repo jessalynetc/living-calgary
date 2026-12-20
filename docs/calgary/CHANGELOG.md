@@ -41,3 +41,8 @@ Owner approval and any next-phase work remain pending. Final Git commit identifi
 - Attribution: About → Sources lists OSM (ODbL), Overture, OGL–City of Calgary, ECCC.
 - Water: Overture water fetched again (water-only city script); inland water confirmed from OSM and checked against DEM and community boundaries.
 - Extras turned off: celestrak, usgs-earthquakes, inaturalist, jpl-close-approaches; aircraft dormant pending terms.
+
+## Phase 1.2 — 2026-12-20
+- **Engine (upstream candidate):** About text configurable per city (`text.about`, `text.aboutIf`, `text.creditsIf`); Boston and Seattle unchanged (regression test). Separate commit.
+- Calgary About text lists only what exists (buses, CTrain track and stations, airport weather, rivers and terrain; aircraft only when on).
+- Aircraft for personal local use behind `CALGARY_AIRCRAFT_PERSONAL=1`; adsb.lol blocked; adsb.fi credit shown only when on. Decisions LC-029 … LC-032.
