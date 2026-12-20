@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "calgary",
+  "name": "Calgary",
+  "title": "Living Calgary",
+  "region": "Downtown Calgary and the Beltline",
+  "description": "A small model of Calgary's core, Downtown and the Beltline, kept moving by open city data.",
+  "tz": "America/Edmonton",
+  "units": "metric",
+  "center": { "lat": 51.0445, "lon": -114.067 },
+  "bounds": { "south": 51.028, "west": -114.1, "north": 51.061, "east": -114.034 },
+  "transit": [
+    { "id": "calgarytransit", "name": "Calgary Transit", "vehicles": "https://data.calgary.ca/download/am7c-qe3u/application%2Foctet-stream", "gtfs": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed" }
+  ],
+  "view": {
+    "open": { "x": 0, "z": 300, "dist": 2600, "az": 20, "tilt": 32 },
+    "openPhone": { "x": 0, "z": 300, "dist": 3400, "az": 20, "tilt": 34 }
+  },
+  "places": [
+    ["Centre", { "x": 0, "z": 0, "dist": 2200, "az": 20, "tilt": 36 }],
+    ["Downtown and Beltline", { "x": 0, "z": 0, "dist": 5200, "az": 0, "tilt": 50 }]
+  ],
+  "text": {
+    "standing": "An independent experiment. Not affiliated with or endorsed by the City of Calgary, Calgary Transit or Environment and Climate Change Canada. Not for navigation, safety or travel decisions. Weather is observed at Calgary Int'l (8.6 km NE of the centre)."
+  }
+}
