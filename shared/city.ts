@@ -75,6 +75,8 @@ export interface City {
     /** Sentences added to About's opening paragraph, and credits added to Sources, only while the named feed is running (not dormant), by feed id */
     aboutIf?: Record<string, string>;
     creditsIf?: Record<string, (string | [string, string])[]>;
+    /** Legend rows by data basis (observed, estimated, scheduled, historical, simulated): a new explanation, or [label, explanation] */
+    legend?: Record<string, string | [string, string]>;
     /** who runs this, and what it is not */
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
@@ -150,6 +152,7 @@ export function check(c: any, id: string): City {
   const tx = c.text ?? {};
   if (tx.about !== undefined && (typeof tx.about !== 'string' || !tx.about.trim())) bad('"text.about" is a sentence or more of text');
   if (tx.aboutIf !== undefined && (typeof tx.aboutIf !== 'object' || Object.values(tx.aboutIf).some((v) => typeof v !== 'string'))) bad('"text.aboutIf" maps feed ids to sentences');
+  if (tx.legend !== undefined && (typeof tx.legend !== 'object' || Object.values(tx.legend).some((v) => typeof v !== 'string' && !(Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === 'string'))))) bad('"text.legend" maps a data basis to an explanation or a [label, explanation] pair');
   if (tx.creditsIf !== undefined && (typeof tx.creditsIf !== 'object' || Object.values(tx.creditsIf).some((v) => !Array.isArray(v)))) bad('"text.creditsIf" maps feed ids to lists like "credits"');
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
@@ -163,4 +166,10 @@ export const ABOUT_DEFAULT = 'The trains, buses, ferries and planes are real and
 export function aboutText(text: NonNullable<City['text']>, running: (id: string) => boolean, description = CITY.description): string {
   const base = text.about ?? `${description} ${ABOUT_DEFAULT}`;
   return [base, ...Object.entries(text.aboutIf ?? {}).filter(([id]) => running(id)).map(([, t]) => t)].join(' ');
+}
+
+/** The legend's rows: the engine's own wording, unless the city's `text.legend` rewords a row. */
+export const LEGEND_DEFAULT: [string, string, string][] = [['observed', 'Observed', 'reported by a vehicle, sensor or agency'], ['estimated', 'Estimated', 'worked out from observations'], ['scheduled', 'Scheduled', 'published, not confirmed'], ['historical', 'Historical', 'a record of something over'], ['simulated', 'Simulated', 'street cars, lit windows, some street lamps']];
+export function legendRows(text: NonNullable<City['text']>): [string, string, string][] {
+  return LEGEND_DEFAULT.map(([c, n, t]) => { const o = text.legend?.[c]; return o === undefined ? [c, n, t] : typeof o === 'string' ? [c, n, o] : [c, o[0], o[1]]; });
 }

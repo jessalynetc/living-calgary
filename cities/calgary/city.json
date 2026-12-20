@@ -109,6 +109,12 @@
       "ctrain-scheduled": [
         "CTrain timetable: Calgary Transit static GTFS (Open Government Licence – City of Calgary). "
       ]
+    },
+    "legend": {
+      "scheduled": [
+        "Scheduled, not live",
+        "placed from the published timetable (CTrain)"
+      ]
     }
   }
 }

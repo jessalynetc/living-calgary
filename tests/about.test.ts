@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { aboutText } from '../shared/city.ts';
+import { aboutText, legendRows, LEGEND_DEFAULT } from '../shared/city.ts';
 
 // The About paragraph exactly as it read before cities could write their own (kept literal on purpose).
 const BEFORE = (d: string) => `${d} The trains, buses, ferries and planes are real and moving where they were last reported, a few seconds behind. The sun, tide and weather follow the real ones.`;
@@ -17,5 +17,14 @@ describe('About text per city', () => {
     const t = { about: 'Own text.', aboutIf: { aircraft: 'Planes too.' } };
     expect(aboutText(t, () => false, 'x')).toBe('Own text.');
     expect(aboutText(t, (id) => id === 'aircraft', 'x')).toBe('Own text. Planes too.');
+  });
+  it('keeps the engine legend unless a city rewords a row', () => {
+    for (const id of ['boston', 'seattle']) {
+      const c = JSON.parse(readFileSync(new URL(`../cities/${id}/city.json`, import.meta.url), 'utf8'));
+      expect(c.text?.legend).toBeUndefined(); expect(legendRows(c.text ?? {})).toEqual(LEGEND_DEFAULT);
+    }
+    expect(LEGEND_DEFAULT[2]).toEqual(['scheduled', 'Scheduled', 'published, not confirmed']);
+    const r = legendRows({ legend: { scheduled: ['Scheduled, not live', 'from the timetable'], simulated: 'x' } });
+    expect(r[2]).toEqual(['scheduled', 'Scheduled, not live', 'from the timetable']); expect(r[4]).toEqual(['simulated', 'Simulated', 'x']); expect(r[0]).toEqual(LEGEND_DEFAULT[0]);
   });
 });
