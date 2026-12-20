@@ -6,14 +6,14 @@ Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC�
 
 ## Summary
 
-| Task | Result |
-|---|---|
-| T1 Plus 15 | Validated; 85 walkways now drawn **raised** (base at posted clearance, 3.5 m deep, both ESTIMATE where noted) after the owner approved the `min_height` engine change (LC-042). The 64 street-blocking duplicates stay removed. Two looks to choose from: A glass, B concrete (day/night screenshots) |
-| T2 River pathways + bridges | Done city-locally: 292 City pathway segments (16.4 km) added where OSM has none; 1,273 duplicates dropped (OSM priority); 5 pedestrian bridges labelled incl. Peace Bridge; 0 segments in water, 0 floating |
-| T3 CTrain scheduled | Done city-locally, **stays in P0**: timetable feed, 4,111 trips, holiday calendar, ~21 trains on the line at Sunday midday, labelled "Scheduled, not live", runs with all networks down (test) |
-| T4 Opening view | Set in `cities/calgary/city.json` (skyline from the south-west, looking north-east toward YYC) |
-| T5 Citywide pre-check | Table below (ESTIMATE); 2B prerequisites listed |
-| Haze (Phase 1.2 T3, carried over) | Cause: edge-of-world fog sized for 30–50 km bakes. **Fixed** (LC-043): fog margins scale with the frame below 20 km; Boston and Seattle unchanged. Fixing it uncovered an engine tile-selection bug for high-altitude cities, also fixed (LC-045, needs owner confirmation) |
+| Task | Status | Result | Screenshots |
+|---|---|---|---|
+| T1 Plus 15 | Done | 85 walkways drawn raised: base at the posted clearance, 3.5 m deep (ESTIMATE). The 64 duplicates that blocked streets are removed. Hover shows "Plus 15 skywalk network — City of Calgary". Look: **A glass** (owner, LC-046). Dedicated night "glowing walkway" look moved to P1 | [A day](screenshots/p2a-p15-a-glass-day.png), [A night](screenshots/p2a-p15-a-glass-night.png), [both options](screenshots/p2a-p15-options.png) |
+| T2 River pathways + bridges | Done | 292 City pathway segments (16.4 km) fill gaps in OSM, which has priority. 5 pedestrian bridges labelled. 0 segments in the water | [river pathways](screenshots/p2a-river-pathways.png), [river after fog fix](screenshots/p2a-river-fogscaled.png) |
+| T3 CTrain timetable estimate | Partial | Built city-locally and stays P0: 4,111 trips, holiday calendar, ~21 trains at midday. Hover label and About say "Scheduled, not live". Runs with all networks down (test). **Gap:** the legend row is the engine's fixed text "Scheduled — published, not confirmed" (`web/src/ui/app.ts`); changing it is an engine change, pending the owner | [CTrains on the line](screenshots/p2a-ctrain-scheduled.png), [About](screenshots/p2a-about.png) |
+| T4 Opening view | Done | `cities/calgary/city.json` `view.open` az 35: the skyline from the south-west, looking north-east across downtown and the Bow toward YYC, with sky at the top where aircraft come in. (The first version, az 215, actually looked south-west; corrected.) | [opening view](screenshots/p2a-open-toward-yyc.png) |
+| T5 Citywide pre-check | Done (recommendation only) | Estimate table and 2B prerequisites below, all ESTIMATE | — |
+| Haze (carried over from Phase 1.2) | Done | Edge fog scales with the frame (LC-043); tile culling fix for high-altitude cities (LC-045, owner-confirmed). Every engine change is listed in [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md) | [before](screenshots/p2a-open-chosen.png), [after](screenshots/p2a-open-fogscaled.png) |
 
 ## T1 — Plus 15 network
 
@@ -59,7 +59,7 @@ ESTIMATE/limitations: delays, short turns and disruptions are not shown; GTFS sh
 
 ## T4 — Opening view
 
-`view.open` = `{x:-300, z:200, dist:2400, az:215, tilt:22}` (phone: dist 3000, tilt 24): the downtown skyline from the south-west, looking north-east toward YYC, where aircraft enter from the edge. [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
+`view.open` = `{x:-300, z:200, dist:2400, az:35, tilt:22}` (phone: dist 3000, tilt 24): looking north-east over downtown and the Bow toward YYC, where aircraft enter from the edge. The first setting (az 215) looked south-west; corrected after the fog fix made it visible ([new](screenshots/p2a-open-toward-yyc.png)). [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
 
 ## Haze verdict (Phase 1.2 T3)
 
@@ -96,13 +96,13 @@ Basis: this bake (FACT): frame 17.0 km² inside 24 one-km tiles; tiles 4.0 MB; `
 
 `bake.py` clamps every building to 120 m (`np.clip(h, 2.6, 120)`). 36 City structures in the frame are taller (max 243.2 m), so Calgary's tallest towers are cut to 120 m. Owner approved; now configurable up to 255 m, Calgary set to 255 (LC-044).
 
-## Engine changes (owner-approved 2026-12-20, made)
+## Engine changes (owner-approved 2026-12-20, made; full ledger: [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md))
 
 | Change | Where | Other cities |
 |---|---|---|
 | Honour `min_height` (LC-042) | `tools/bake/bake.py`, opt-in `bake.json` `"min_height": true` | off by default: identical |
 | Height cap 120 m → configurable, max 255 m (LC-044) | `bake.py`, opt-in `bake.json` `"max_height"`; Calgary 255 | default 120: identical |
 | Edge fog scales with the frame (LC-043) | `web/src/engine/env.ts`: frames under 20 km close all four edges, fully fogged at the edge, fade over 4 km × scale | frames ≥ 20 km take the old code path unchanged (Boston ~49 km, Seattle ~34 km by bounds) |
-| **Not separately approved:** tile selection and culling use height above ground (LC-045) | `web/src/engine/tiles.ts`: tile distance, visibility sphere and mesh culling spheres used sea level; at Calgary's ~1,040 m nearby ground tiles were judged far or out of view, so the sea plane 1 km below showed through (previously hidden by the fog) | only where ground is > 500 m above sea level: identical for Boston and Seattle |
+| Tile selection and culling use height above ground (LC-045) | `web/src/engine/tiles.ts`: tile distance, visibility sphere and mesh culling spheres used sea level; at Calgary's ~1,040 m nearby ground tiles were judged far or out of view, so the sea plane 1 km below showed through (previously hidden by the fog) | only where ground is > 500 m above sea level: identical for Boston and Seattle |
 
 [Opening view after the fog fix](screenshots/p2a-open-fogscaled.png), [river](screenshots/p2a-river-fogscaled.png). Earlier fogged shots are kept for comparison.

@@ -13,7 +13,8 @@ Before Boston/Seattle tests, move `web/public/city` aside and back afterwards.
 
 ## Known issues
 - The server caches the built web app at start: restart it after every `npm run build`.
-- Plus 15 look not chosen yet (LC-046); LC-045 awaits owner confirmation.
+- Boston/Seattle unaffected by engine changes E2–E5 is judged **from the code paths only**; not verified by re-baking them (no raw data here). See [ENGINE-CHANGE-LEDGER](ENGINE-CHANGE-LEDGER.md) for how to verify.
+- CTrain legend wording pending (LC-047).
 
 ## Next (only after owner approval)
-Owner choices LC-045/046; City OGL reply (LC-027); 2B prerequisites in doc 10.
+Owner choice LC-047; P1: Plus 15 night glow; City OGL reply (LC-027); 2B prerequisites in doc 10.

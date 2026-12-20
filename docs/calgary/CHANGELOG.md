@@ -6,7 +6,8 @@
 - City river pathways (qndb-27qm) merged under OSM priority (292 segments, 16.4 km); five pedestrian bridges (vchq-db2i) labelled.
 - CTrain positions from the static GTFS timetable (city-local feed `ctrain-scheduled`), labelled "Scheduled, not live" in hover and About; tests for holidays and for running with all networks down.
 - Opening view set in `cities/calgary/city.json`; credits list the new City layers.
-- Owner-approved engine changes: opt-in `min_height` (Plus 15 drawn raised), opt-in height cap up to 255 m, edge fog scaled to the frame. Tile culling relative to ground for high-altitude cities (awaiting owner confirmation). Boston/Seattle paths unchanged. Citywide 2B estimates and prerequisites in doc 10.
+- Owner-approved engine changes: opt-in `min_height` (Plus 15 drawn raised), opt-in height cap up to 255 m, edge fog scaled to the frame. Tile culling relative to ground for high-altitude cities (owner-confirmed; **candidate to contribute back upstream**). Boston/Seattle paths unchanged. Citywide 2B estimates and prerequisites in doc 10.
+- Plus 15 look set to glass (LC-046); opening view corrected to face north-east toward YYC; engine-change ledger added (`ENGINE-CHANGE-LEDGER.md`).
 
 ## Phase 0A — 2026-12-19
 
