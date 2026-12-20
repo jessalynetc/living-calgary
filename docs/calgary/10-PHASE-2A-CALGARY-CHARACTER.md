@@ -2,7 +2,7 @@
 
 Branch `phase-2a/calgary-character` from `main` (`f8989be`). Decisions LC-033 … LC-040 in [DECISIONS](DECISIONS.md). Thesis: Calgarians recognise the city at a glance from things only Calgary has (Plus 15, river pathways, CTrain). Principles: real or labelled; recognisability over volume; extent only from the bbox parameter.
 
-Screenshots were taken at **real time, 11:49–11:52 in Calgary as the container's time-zone data reports it (UTC−6)**, i.e. 17:49–17:52 UTC. OPEN QUESTION: standard MST is UTC−7, which would make it 10:49–10:52; both ICU and the system tzdata here say UTC−6. No Light override was used. Renderer (FACT): `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`.
+Screenshots were taken at **real local midday, 11:49–11:52 Calgary time (UTC−6)**, i.e. 17:49–17:52 UTC. FACT (owner, 2026-12-20): this is the first year Alberta did not switch to winter time, so UTC−6 is correct in winter; the container's time-zone data agrees. No Light override was used. Renderer (FACT): `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`.
 
 ## Summary
 

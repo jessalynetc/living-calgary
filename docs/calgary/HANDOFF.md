@@ -14,7 +14,6 @@ Before Boston/Seattle tests, move `web/public/city` aside and back afterwards.
 ## Known issues
 - Edge-of-world fog covers most of the small frame (LC-039); the river corridor is fully fogged.
 - Towers capped at 120 m (LC-040). Plus 15 not drawn raised (LC-037).
-- Container reports Calgary as UTC−6; MST is UTC−7 (OPEN QUESTION).
 
 ## Next (only after owner approval)
 Engine changes (min_height, edge fog or wider bounds, height cap), then Plus 15 day/night options; City OGL reply (LC-027); 2B prerequisites in doc 10.
