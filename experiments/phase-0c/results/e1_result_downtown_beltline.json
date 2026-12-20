@@ -1,0 +1,40 @@
+{
+ "bbox": [
+  51.028,
+  -114.1,
+  51.061,
+  -114.034
+ ],
+ "layer": "Buildings3D_2023January3",
+ "layer_crs_name": "Calgary_3TM_WGS_1984_W114",
+ "features_read_in_filter": 13454,
+ "kept": 13281,
+ "dropped": {
+  "centroid outside bbox (spatial-filter margin)": 171,
+  "unreadable geometry (GEOSException)": 2
+ },
+ "invalid_after_transform": 385,
+ "repaired_make_valid": 385,
+ "ground_from_mesh_min": 0,
+ "ground_sentinel": 0,
+ "height_rel_m": {
+  "min": 1.2949000000057822,
+  "p50": 6.620000000002392,
+  "p99": 71.57200000000508,
+  "max": 243.1639000000048
+ },
+ "ground_z_cgvd28": {
+  "min": 1033.1100000000001,
+  "max": 1098.56
+ },
+ "roof_z_cgvd28": {
+  "min": 1042.7200000000012,
+  "max": 1289.4039000000048
+ },
+ "parts": 37669,
+ "seconds": 33.1,
+ "out_bytes": {
+  "building.parquet": 2861766,
+  "building_parts.parquet": 5456281
+ }
+}
