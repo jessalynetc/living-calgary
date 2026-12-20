@@ -420,11 +420,11 @@
       "expected_data_format": null,
       "expected_spatial_coverage": null,
       "expected_update_frequency": null,
-      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
       "license_url": null,
       "authentication_requirements": null,
       "discovery_status": "DISCOVERED",
-      "validation_status": "NOT_VALIDATED",
+      "validation_status": "TECHNICALLY_VALIDATED",
       "runtime_registration": false,
       "proposed_application": "Path geometry",
       "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
@@ -475,7 +475,20 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase2a": {
+        "dataset": "qndb-27qm (map view grtb-2v3j)",
+        "records_citywide": 20270,
+        "records_in_frame": 1863,
+        "added_segments": 292,
+        "added_km": 16.4,
+        "dropped_osm_duplicates": 1273,
+        "priority": "OpenStreetMap first; City fills gaps",
+        "segments_in_water": 0,
+        "validated_on": "2026-12-20",
+        "evidence": "docs/calgary/10-PHASE-2A-CALGARY-CHARACTER.md",
+        "public_use": "blocked until City OGL confirmation (LC-027)"
+      }
     },
     {
       "source_id": "calgary-hydrology",
@@ -709,11 +722,11 @@
       "expected_data_format": null,
       "expected_spatial_coverage": null,
       "expected_update_frequency": null,
-      "license_status": "UNKNOWN_NOT_REVIEWED",
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
       "license_url": null,
       "authentication_requirements": null,
       "discovery_status": "DISCOVERED",
-      "validation_status": "NOT_VALIDATED",
+      "validation_status": "TECHNICALLY_VALIDATED",
       "runtime_registration": false,
       "proposed_application": "Routes, calendars and baked transit shapes",
       "proposed_spatial_target": "Calgary and relevant regional context; actual source coverage unknown",
@@ -777,6 +790,16 @@
         "used": true,
         "use": "bus/rail route shapes",
         "at": "2026-12-20"
+      },
+      "phase2a": {
+        "use": "CTrain scheduled positions (Scheduled, not live)",
+        "route_type_0_trips": 4111,
+        "services": 7,
+        "calendar_exceptions": 8,
+        "shapes": 10,
+        "validated_on": "2026-12-20",
+        "evidence": "docs/calgary/10-PHASE-2A-CALGARY-CHARACTER.md",
+        "public_use": "blocked until City OGL confirmation (LC-027)"
       }
     },
     {
@@ -1896,7 +1919,7 @@
       "api_endpoint": null,
       "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
       "discovery_status": "DISCOVERED_PHASE_0B",
-      "validation_status": "NOT_VALIDATED",
+      "validation_status": "TECHNICALLY_VALIDATED",
       "runtime_registration": false,
       "phase0b": {
         "official_title": "Bridges",
@@ -1936,7 +1959,22 @@
         }
       ],
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase2a": {
+        "dataset": "vchq-db2i",
+        "records_citywide": 669,
+        "records_in_frame": 161,
+        "labelled_pedestrian_bridges": [
+          "Peace Bridge",
+          "George C King",
+          "New Jaipur",
+          "Cushing",
+          "Bev Longstaff West Hillhurst Bridge"
+        ],
+        "validated_on": "2026-12-20",
+        "evidence": "docs/calgary/10-PHASE-2A-CALGARY-CHARACTER.md",
+        "public_use": "blocked until City OGL confirmation (LC-027)"
+      }
     },
     {
       "source_id": "calgary-plus15-bridges",
@@ -1950,7 +1988,7 @@
       "api_endpoint": null,
       "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
       "discovery_status": "DISCOVERED_PHASE_0B",
-      "validation_status": "NOT_VALIDATED",
+      "validation_status": "TECHNICALLY_VALIDATED",
       "runtime_registration": false,
       "phase0b": {
         "official_title": "Plus 15 Bridges",
@@ -1989,7 +2027,28 @@
         }
       ],
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase2a": {
+        "dataset": "fu7z-c7ar",
+        "records_citywide": 87,
+        "records_in_frame": 85,
+        "posted_clearance_m": {
+          "present": 82,
+          "missing": 3,
+          "min": 4.0,
+          "median": 4.7,
+          "max": 6.3
+        },
+        "ends": {
+          "touch_2plus_buildings": 83,
+          "touch_1": 2,
+          "floating": 0
+        },
+        "use": "64 duplicate ground-extruded structures removed from building input; raised drawing pending engine min_height change (MUST ASK)",
+        "validated_on": "2026-12-20",
+        "evidence": "docs/calgary/10-PHASE-2A-CALGARY-CHARACTER.md",
+        "public_use": "blocked until City OGL confirmation (LC-027)"
+      }
     },
     {
       "source_id": "calgary-lrt-tracks",

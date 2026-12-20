@@ -1,5 +1,13 @@
 # Calgary project changelog
 
+## Phase 2A — 2026-12-20
+
+- Plus 15 (fu7z-c7ar) validated; 64 skywalks that the bake extruded from the ground as street-blocking blocks removed from the City building input (city-local).
+- City river pathways (qndb-27qm) merged under OSM priority (292 segments, 16.4 km); five pedestrian bridges (vchq-db2i) labelled.
+- CTrain positions from the static GTFS timetable (city-local feed `ctrain-scheduled`), labelled "Scheduled, not live" in hover and About; tests for holidays and for running with all networks down.
+- Opening view set in `cities/calgary/city.json`; credits list the new City layers.
+- Haze traced to the engine's edge fog on a small frame; engine changes needed (min_height, edge fog, 120 m cap) recorded, none made. Citywide 2B estimates and prerequisites in doc 10.
+
 ## Phase 0A — 2026-12-19
 
 - Established project context, source-of-truth and approval boundaries on a dedicated discovery branch.

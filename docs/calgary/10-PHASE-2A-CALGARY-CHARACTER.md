@@ -1,0 +1,98 @@
+# Phase 2A — Calgary character (Downtown + Beltline)
+
+Branch `phase-2a/calgary-character` from `main` (`f8989be`). Decisions LC-033 … LC-040 in [DECISIONS](DECISIONS.md). Thesis: Calgarians recognise the city at a glance from things only Calgary has (Plus 15, river pathways, CTrain). Principles: real or labelled; recognisability over volume; extent only from the bbox parameter.
+
+Screenshots were taken at **real time, 11:49–11:52 in Calgary as the container's time-zone data reports it (UTC−6)**, i.e. 17:49–17:52 UTC. OPEN QUESTION: standard MST is UTC−7, which would make it 10:49–10:52; both ICU and the system tzdata here say UTC−6. No Light override was used. Renderer (FACT): `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)`.
+
+## Summary
+
+| Task | Result |
+|---|---|
+| T1 Plus 15 | Validated. **Raised drawing BLOCKED on an engine change** (the bake ignores `min_height`). Found and fixed a Phase 1 defect city-locally: 64 skywalks were drawn as solid blocks from the ground across streets; they are now taken out of the building input. No day/night options yet (nothing raised to show) |
+| T2 River pathways + bridges | Done city-locally: 292 City pathway segments (16.4 km) added where OSM has none; 1,273 duplicates dropped (OSM priority); 5 pedestrian bridges labelled incl. Peace Bridge; 0 segments in water, 0 floating |
+| T3 CTrain scheduled | Done city-locally, **stays in P0**: timetable feed, 4,111 trips, holiday calendar, ~21 trains on the line at Sunday midday, labelled "Scheduled, not live", runs with all networks down (test) |
+| T4 Opening view | Set in `cities/calgary/city.json` (skyline from the south-west, looking north-east toward YYC) |
+| T5 Citywide pre-check | Table below (ESTIMATE); 2B prerequisites listed |
+| Haze (Phase 1.2 T3, carried over) | **Cause found (FACT from the shader):** the engine's edge-of-world fog margins (0.7–1.7 km + 3 km fade + ±1.3 km noise) are sized for Boston's ~30 km bake; Calgary's bake frame is ~4.6 × 3.7 km, so almost every pixel is in the margin. Not timing, not weather data, not depth of field (tested off: no change). Software rendering not shown to matter |
+
+## T1 — Plus 15 network
+
+**Source (FACT):** City of Calgary "Plus 15 Bridges", `fu7z-c7ar`, portal licence "See Terms of Use" (Open Government Licence – City of Calgary; LC-019/027 still open). Fields: `bridge_name, posted_clearance, location, const_dec, conn_type, structure_type, cross_loc, cross_row, modified_dt, polygon (MultiPolygon)`. 87 citywide, **85 in the bake frame**. Structure types: 77 Bridge Enclosed, 7 Bridge Open to Sky, 1 Enclosed.
+
+**Height (FACT):** `posted_clearance` present on 82 of 85 (min 4.0, median 4.7, max 6.3 m): the clearance under the walkway. No deck/roof height attribute. ESTIMATE if drawn: underside at the posted clearance (4.6 m where missing), walkway depth 3.5 m.
+
+**Ends (FACT, [p15.json](../../experiments/phase-2a/results/p15.json)):** 83 touch 2+ City buildings, 2 touch one, 0 float. Median 87 % of each footprint lies inside City building footprints, because **64 skywalks are themselves structures in the City 3D Buildings** (footprint IoU > 0.5, height 10–13 m above the lowest ground). With an estimated 3.5 m deck, 5 walkways would top out above a connected roof (e.g. "Western Canadian Place – 9th Ave Sidewalk").
+
+**Defect found in Phase 1 (FACT):** the engine extrudes every footprint from the ground (`bake.py` l.513–560 never reads `min_height`), so those 64 skywalks were solid blocks across their streets. **Fixed city-locally:** `cities/calgary/bake/calgary_layers.py` removes them from `building.parquet` (original kept as `building_city.parquet`).
+
+**Drawing them raised: needs an engine change (MUST ASK, not made).** Smallest change: honour `min_height` in the building extrusion (extrude from `z0 + min_height` to `z0 + height`), which is Overture's own field meaning and an upstream candidate. Then Calgary sets `min_height = posted_clearance` for the 85 walkways. Night look proposal (not built): the walkway's window band lit like the existing lit-window treatment, at a lower intensity than towers, so the network reads as a thin glowing chain at night. Day/night screenshots to choose from come after the engine change.
+
+**Label:** "Plus 15 skywalk network — City of Calgary" is reserved for when the walkways are drawn; the Sources credit already lists Plus 15.
+
+## T2 — River pathways and pedestrian bridges
+
+**Sources (FACT):** City "Parks Pathways" (map view `grtb-2v3j` → dataset `qndb-27qm`, MultiLineString, 20,270 citywide, 1,863 in the padded frame; fields include `asset_type` REGIONAL/LOCAL, `material`, `life_cycle_status`, `operational`). City "Bridges" (`vchq-db2i`, 669 citywide, WKT multipolygons, 161 in the frame). Licence as above.
+
+**How (no engine change):** `calgary_layers.py` adds City pathways to the OSM road layer as cycleway-width paths before `bake.py` runs. **Priority: OpenStreetMap first**: a City segment is dropped where ≥ 70 % lies within 6 m of an OSM footway/cycleway/path. Result: 292 added (16.4 km), 1,273 dropped as duplicates, 2 on City bridge polygons (drawn as bridge decks). Pedestrian bridges = a City bridge polygon carrying a footway (OSM or City) and no OSM motor road; named ones get a map label: **Peace Bridge, George C King, New Jaipur, Cushing, Bev Longstaff West Hillhurst Bridge**.
+
+**Alignment (FACT, [path_align.json](../../experiments/phase-2a/results/path_align.json)):** within 200 m of the rivers: OSM 3,228 segments / 250.5 km, City 63 / 2.9 km. Segments with > 2 m in water and not a bridge: **0** (OSM 2 m total). Floating: none by construction (the bake drapes non-bridge paths on the height grid). DEM step along paths: median 0.23 m, p95 2.27 m per 10 m.
+
+**Visual (FACT):** the river corridor lies within ~0.7 km of the frame's north edge and is fully fogged by the edge fog ([p2a-river-edgefog.png](screenshots/p2a-river-edgefog.png)). Pathways are baked but cannot be seen there until the edge fog or the extent changes.
+
+## T3 — CTrain, scheduled (not live)
+
+**Engine check (FACT):** the engine has no timetable vehicle playback ("playback" in the UI is history playback). It does support entities with `basis: 'scheduled'`, shown in the legend as "Scheduled — published, not confirmed". So no engine change was needed.
+
+**How:** `cities/calgary/bake/ctrain_schedule.py` keeps route_type 0 from Calgary Transit's static GTFS (4 route ids = Red 201, Blue 202; 4,111 trips; 7 services; 8 holiday exceptions; 10 shapes) in `data/calgary-ctrain.json.gz` (465 kB, gitignored). The feed `cities/calgary/adapters/transit/ctrain-scheduled.ts` works out positions every 10 s: services for the local service day from calendar + calendar_dates, trips past midnight on the previous service day, dwell at stops, linear between departure and next arrival along `shape_dist_traveled`. Trains are `lightrail` (3-car), coloured by line, and **every label reads "CTrain Red Line to … (Scheduled, not live)"**; About adds a sentence while the feed runs. It fetches nothing, so it keeps running when every network request fails (test).
+
+**Observed (FACT):** 21–22 scheduled trains on the line at Sunday 11:45–11:52 local.
+ESTIMATE/limitations: delays, short turns and disruptions are not shown; GTFS shapes, not the baked OSM track, give the position (the fleet then snaps to the baked rail route when one matches).
+
+**Stays in P0:** it did not block T1/T2.
+
+## T4 — Opening view
+
+`view.open` = `{x:-300, z:200, dist:2400, az:215, tilt:22}` (phone: dist 3000, tilt 24): the downtown skyline from the south-west, looking north-east toward YYC, where aircraft enter from the edge. [chosen](screenshots/p2a-open-chosen.png), [alternative](screenshots/p2a-open-alt.png). With the edge fog, aircraft beyond the frame are faint.
+
+## Haze verdict (Phase 1.2 T3)
+
+| Hypothesis | Test | Verdict |
+|---|---|---|
+| Pre-dawn timing | Real midday shots (this phase) | Rejected: same haze at 11:49 |
+| Weather/visibility data | SWOB has no visibility; engine defaults to 16 km → `uHaze` = 0, fog density 1.6e-5/m | Rejected |
+| Depth of field | Same view with DOF off ([p2a-haze-nodof.png](screenshots/p2a-haze-nodof.png)) | Rejected |
+| Software rendering | Same shader on GPU would compute the same fog factor | Unlikely (not testable here) |
+| **Edge-of-world fog vs small frame** | `env.ts` l.56: fog rises to 1 within 0.7–1.7 km of the west/north/south edges + 3 km smoothstep + ±1.3 km noise | **Cause** |
+
+Recommendations (not done): (a) **engine**: scale the edge margins to the frame size (e.g. a fraction of the box) — small, upstream-worthy, MUST ASK; or (b) **config**: widen `bounds` by ~3 km of context on each side (bigger bake and downloads; extent decision for the owner). (a) is cheaper and keeps the Downtown + Beltline scope.
+
+## T5 — Citywide pre-check (2B), all ESTIMATE unless marked
+
+Basis: this bake (FACT): frame 17.0 km² inside 24 one-km tiles; tiles 4.0 MB; `bake.py` 7.5 s, 291 MB peak RSS; whole recipe ~1 min with cached inputs. Citywide frame = City Boundary bounds (0C): ~41 × 32 km ≈ 1,310 km² of tiles (city area 852.64 km², FACT).
+
+| Layer | Downtown frame | Citywide | Download | Note |
+|---|---|---|---|---|
+| City 3D Buildings | 19,863 (FACT) | 454,082 structures (FACT, 0C citywide run) | 368.8 MB zip (FACT) | parquet 93.3 MB (FACT) |
+| City 2 m DEM | 15 sections (FACT) | 574 sections (FACT) | 1.59 GB zip (FACT) | 10 m grid ≈ 13 M cells |
+| OSM | 4.4 MB pbf, 560 k nodes for ~47 km² padded box (FACT) | ~80 MB for the city (ESTIMATE, linear from the core, an upper bound) | API not fit (50 k-node calls) → needs Geofabrik Alberta extract; size not checked (host not allowed) | LC-024 |
+| Plus 15 | 85 (FACT) | 87 (FACT) | 59 kB | core only |
+| Pathways | 1,863 (FACT) | 20,270 (FACT) | ~16 MB GeoJSON (ESTIMATE) | OSM-dedup step O(n log n) |
+| Bridges | 161 (FACT) | 669 (FACT) | 0.8 MB (FACT) | |
+| Static GTFS / CTrain | 4,111 trips (FACT) | same | 31 MB zip | already citywide |
+| Tiles | 4.0 MB / 24 km² | **~150–220 MB** | | core is the densest, so linear is an upper bound |
+| `bake.py` time | 7.5 s | **~7–10 min** | | |
+| `bake.py` memory | 291 MB | **~4–8 GB** (it holds all buildings and the whole height grid in memory) | | may need tiling by region |
+
+**2B prerequisites (recommendations, not executed):** (1) owner decision to allow `download.geofabrik.de` (Alberta extract) or another bulk OSM source; (2) City reply on OGL coverage (LC-027) before any public use; (3) the engine edge-fog scaling and `min_height` changes; (4) the 120 m building-height cap (below) lifted to the tile format's 255 m; (5) a bake host with ≥ 16 GB RAM, or regional tiling (bake per quadrant and merge the tile manifests); (6) storage for ~2 GB of raw inputs outside Git and ~200 MB of tiles (static hosting or object storage).
+
+## Also found: 120 m height cap (FACT)
+
+`bake.py` clamps every building to 120 m (`np.clip(h, 2.6, 120)`). 36 City structures in the frame are taller (max 243.2 m), so Calgary's tallest towers are cut to 120 m. Raising the cap to 255 m (the tile attribute's u1 limit) is a one-line engine change: MUST ASK, not made.
+
+## Engine changes needed (none made)
+
+| Change | Why | Size |
+|---|---|---|
+| Honour `min_height` when extruding buildings | Plus 15 raised walkways | small, upstream candidate |
+| Scale edge-of-world fog margins to the frame | Haze over the small Calgary frame | small, upstream candidate |
+| Raise the 120 m building cap to 255 m | Calgary's tallest towers | one line |

@@ -1,0 +1,22 @@
+{
+ "plus15": {
+  "polygons": 85,
+  "skywalk_blocks_removed_from_buildings": 64
+ },
+ "pathways": {
+  "city_segments": 1863,
+  "added": 292,
+  "dropped_as_osm_duplicate": 1273,
+  "added_km": 16.4,
+  "added_on_city_bridges": 2,
+  "priority": "OSM first; City fills gaps"
+ },
+ "pedestrian_bridges_labelled": [
+  "Bev Longstaff West Hillhurst Bridge",
+  "Cushing",
+  "George C King",
+  "New Jaipur",
+  "Peace Bridge"
+ ],
+ "city_bridges_in_frame": 161
+}

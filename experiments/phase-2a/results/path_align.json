@@ -1,0 +1,21 @@
+{
+ "osm": {
+  "segments_within_200m_of_river": 3228,
+  "km": 250.48,
+  "segments_with_gt2m_in_water_not_bridge": 0,
+  "km_in_water_not_bridge": 0.002,
+  "bridge_segments": 109
+ },
+ "city": {
+  "segments_within_200m_of_river": 63,
+  "km": 2.92,
+  "segments_with_gt2m_in_water_not_bridge": 0,
+  "km_in_water_not_bridge": 0.0,
+  "bridge_segments": 0
+ },
+ "dem_max_step_per_10m_along_paths_m": {
+  "median": 0.23,
+  "p95": 2.27
+ },
+ "floating": "none by construction: the bake drapes non-bridge paths on the height grid (bake.py profile())"
+}

@@ -36,6 +36,14 @@ Status is explicit: **authorized constraint** comes from the owner's Phase 0A br
 | LC-030 | DECISION (owner) | **Public deployment requires adsb.fi's written permission for aircraft.** Without it, any public deployment runs without `CALGARY_AIRCRAFT_PERSONAL` (aircraft off). Owner is asking adsb.fi in writing |
 | LC-031 | DECISION (owner) + executed | Minimal engine change approved and made: About text configurable per city (`text.about`, `text.aboutIf`, `text.creditsIf` in city.json; `aboutText()` in shared/city.ts). Cities without these keys read exactly as before (regression test `tests/about.test.ts`). Upstream candidate; no upstream PR opened |
 | LC-032 | DECISION (owner) | Haze is assessed first from real-daytime screenshots, with no engine change (see Phase 1.2 report) |
+| LC-033 | DECISION (owner, Phase 2A) | Staging: 2A = Calgary character in Downtown + Beltline; 2B = citywide, separately approved. Extent changes only via the bbox parameter |
+| LC-034 | DECISION (owner) | P0 = Plus 15 and river pathways/bridges; CTrain timetable motion third P0 item, may drop to P1. **Executed:** CTrain stays P0 (built city-locally, no engine change) |
+| LC-035 | DECISION (owner) | Estimated geometry and timetable motion allowed only when labelled in the UI, About and source records ("Scheduled, not live" for CTrain) |
+| LC-036 | DECISION (owner) + executed | Opening view features the skyline with aircraft at the edge, configured only in `cities/calgary/city.json` |
+| LC-037 | FACT + DECISION (agent, within scope) | 64 Plus 15 walkways were ground-extruded street-blocking blocks (City 3D Buildings duplicates); removed city-locally from the building input. Raised drawing needs engine `min_height` support: MUST ASK, not made |
+| LC-038 | DECISION (agent, within scope) | Pathways: OpenStreetMap has priority; City pathways added only where ≥ 70 % of a segment is > 6 m from any OSM path |
+| LC-039 | FACT | Haze cause: engine edge-of-world fog margins sized for large bakes cover nearly all of Calgary's ~4.6 × 3.7 km frame. Fix needs an engine change or wider bounds (owner choice) |
+| LC-040 | FACT | Engine caps building height at 120 m; 36 Calgary towers taller (max 243 m). Raising to 255 m is an engine change: MUST ASK |
 ## Separate candidate engine-change ledger
 
 Nothing in this table was implemented or approved. Each needs a minimal reproduction/acceptance test, backward-compatible design, separate PR and owner scope approval. An upstream PR is not authorized by this ledger.
@@ -52,4 +60,4 @@ Nothing in this table was implemented or approved. Each needs a minimal reproduc
 
 ## Owner decisions pending
 
-Aircraft data source (LC-026); City reply on OGL coverage before any deployment (LC-027); daytime render needs either waiting for daylight or an engine time override (MUST ASK); later: citywide extent and geofabrik (LC-024), hosting, release gates. No paid service or deployment choice has been made.
+Phase 2A engine approvals (none made): honour `min_height` (Plus 15 raised), scale edge fog to the frame (or widen bounds), lift the 120 m cap. Plus 15 day/night look after that. Still open: City OGL reply (LC-027), adsb.fi permission for any public use (LC-030), Calgary UTC offset in the container (UTC−6 reported vs MST UTC−7), 2B geofabrik/host/storage (LC-024). No paid service or deployment choice has been made.

@@ -1,6 +1,6 @@
 # Project status
 
-**Phase:** 1.1 (Phase 1 close-out, water, aircraft, attribution) — draft PR open, awaiting owner review. Phase 1 merged via PR #4.
+**Phase:** 2A (Calgary character: Plus 15, river pathways/bridges, scheduled CTrain, opening view) — draft PR → `main`, awaiting owner review at the Phase 2A gate. Phases 1.1 (PR #5) and 1.2 (PR #6, `f8989be`) merged.
 
 ## Phase history
 
@@ -10,6 +10,19 @@
 
 - **1** — `cities/calgary/` merged to `main` via PR #4 (`220a9c9`).
 - **1.1** — branch `phase-1.1/calgary-polish` from `main`; draft PR → `main`.
+
+- **1.1 / 1.2** — merged via PR #5 and PR #6 (`f8989be`).
+- **2A** — branch `phase-2a/calgary-character` from `f8989be`; draft PR → `main`. Details in [10](10-PHASE-2A-CALGARY-CHARACTER.md).
+
+## Phase 2A results
+
+| Item | Result |
+|---|---|
+| Plus 15 | Validated (85 in frame, 0 floating ends); 64 street-blocking duplicates removed; raised drawing blocked on engine `min_height` (MUST ASK) |
+| Pathways / bridges | 292 City segments (16.4 km) fill OSM gaps; 5 pedestrian bridges labelled; 0 in water |
+| CTrain | Scheduled from GTFS, labelled "Scheduled, not live", ~21 trains at midday, runs with networks down; stays P0 |
+| Opening view | Skyline from the SW toward YYC, city config only |
+| Haze | Edge-of-world fog vs small frame (engine change or wider bounds) |
 
 ## Phase 1 / 1.1 results
 

@@ -90,3 +90,11 @@ Preinstalled dependencies and Boston tiles were used. No Calgary endpoints, GIS 
 | Raw data in diff | none: no .zip/.tif/.parquet/.pb/.asc/.geojson/.gdb, no file >200 KB; only scripts, manifest, aggregate results JSON (44 KB) and docs |
 | Diff scope | `docs/calgary/` + `experiments/phase-0c/` only |
 | Re-run after final edits | Boston typecheck pass, 64 passed + 4 skipped; Seattle typecheck pass, 54 passed + 2 skipped |
+
+# Vibe Coding usage — Phase 2A
+
+Agent: Claude Code (cloud). Work done by the agent: data validation scripts (`experiments/phase-2a/`), city-local bake steps (`cities/calgary/bake/calgary_layers.py`, `ctrain_schedule.py`), the scheduled CTrain feed and its tests, config, screenshots, docs. Owner decisions taken from the brief (LC-033 … LC-036); every engine change was held back for the owner (min_height, edge fog, 120 m cap). One context compaction happened mid-phase; facts in doc 10 come from saved result files, not memory.
+
+## Phase 2A validation
+
+Typecheck, all three cities' tests and builds, JSON parse, credential scan: see the PR description for the exact results.
