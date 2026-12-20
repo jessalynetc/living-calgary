@@ -89,6 +89,11 @@
         "evidence": "Multipatch FGDB (layer Buildings3D_2023January3) read with GDAL OpenFileGDB 3.8.4; converted to engine building schema; downtown+Beltline counts/heights/validity/alignment measured. Layer CRS declared WGS84-3TM vs PDF NAD83-3TM (OPEN QUESTION).",
         "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
         "scripts": "experiments/phase-0c/"
+      },
+      "phase1": {
+        "used": true,
+        "use": "buildings (ENG-08, city-local bake)",
+        "at": "2026-12-20"
       }
     },
     {
@@ -250,6 +255,11 @@
         "evidence": "12 ATS-section ASCII grids range-read from official zip (11.2 MB compressed); CGVD28 range 1036.02-1099.13 m; base-vs-DEM offsets measured.",
         "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
         "scripts": "experiments/phase-0c/"
+      },
+      "phase1": {
+        "used": true,
+        "use": "terrain (ENG-09, dtm10.npy)",
+        "at": "2026-12-20"
       }
     },
     {
@@ -319,7 +329,12 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase1": {
+        "used": true,
+        "use": "water alignment check only (not baked)",
+        "at": "2026-12-20"
+      }
     },
     {
       "source_id": "calgary-parks",
@@ -602,7 +617,12 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase1": {
+        "used": true,
+        "use": "streets, parks, CTrain track/stations, inland water (OSM API bbox)",
+        "at": "2026-12-20"
+      }
     },
     {
       "source_id": "overture-maps",
@@ -669,7 +689,12 @@
       },
       "phase0b_status": "metadata_reviewed",
       "metadata_reviewed": true,
-      "technically_validated": false
+      "technically_validated": false,
+      "phase1": {
+        "used": true,
+        "use": "water (ocean-only use in engine; fetched, no effect inland)",
+        "at": "2026-12-20"
+      }
     },
     {
       "source_id": "calgary-static-gtfs",
@@ -747,6 +772,11 @@
         "evidence": "CT_GTFS.zip parsed: routes/trips/calendar; America/Edmonton; 4 rail route ids (Red 201, Blue 202).",
         "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
         "scripts": "experiments/phase-0c/"
+      },
+      "phase1": {
+        "used": true,
+        "use": "bus/rail route shapes",
+        "at": "2026-12-20"
       }
     },
     {
@@ -827,6 +857,11 @@
         "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
         "scripts": "experiments/phase-0c/",
         "note": "Not marked technically_validated: required CTrain coverage absent."
+      },
+      "phase1": {
+        "used": true,
+        "use": "live buses (transit-calgarytransit)",
+        "at": "2026-12-20"
       }
     },
     {
@@ -1140,6 +1175,11 @@
         "evidence": "SWOB real-time sampled for 4 stations; nearest CALGARY INT'L CS 8.58 km from bbox centre, 1-min cadence.",
         "report": "docs/calgary/09-PHASE-0C-VALIDATION.md",
         "scripts": "experiments/phase-0c/"
+      },
+      "phase1": {
+        "used": true,
+        "use": "weather-now (SWOB CALGARY INT'L CS)",
+        "at": "2026-12-20"
       }
     },
     {

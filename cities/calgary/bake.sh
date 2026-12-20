@@ -14,9 +14,8 @@ PY=$V/bin/python
 get() { [ -s "$2" ] || { echo "downloading $1"; curl -fSL --retry 3 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
 get "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed" "$G/misc/gtfs_0.zip" || echo "no static GTFS; transit lines will be missing"
 [ -s "$G/osm/region.osm.pbf" ] || "$PY" $C/bake/osm_api.py "$G/osm/region.osm.pbf"
-# no Overture water: Calgary draws no river surface (LC-020), and Overture's fetch needs a DuckDB extension host this
-# environment does not allow. An empty file with the columns the bake reads keeps the engine unchanged.
-[ -s "$G/overture/water.parquet" ] || "$PY" -c "import duckdb; duckdb.sql(\"copy (select ''::varchar subtype, ''::varchar class, ''::varchar name, false is_salt, ''::blob wkb where false) to '$G/overture/water.parquet' (format parquet)\")"
+# static water shapes only (Bow, Elbow, lagoons): no water surface motion or level (LC-020)
+[ -s "$G/overture/water.parquet" ] || "$PY" $C/bake/overture_water.py "$G/overture"
 [ -s "$G/osm/layers.pkl" ] || "$PY" $B/osm_extract.py "$G/osm/region.osm.pbf" "$G/osm/layers.pkl"
 # ENG-08: the bake reads $G/overture/building.parquet; the City's buildings take the place of Overture's
 BB=$("$PY" $C/bake/dem_dtm.py --bbox)

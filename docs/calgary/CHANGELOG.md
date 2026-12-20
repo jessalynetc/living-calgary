@@ -32,3 +32,12 @@ Owner approval and any next-phase work remain pending. Final Git commit identifi
 - E4: weather station suitability; E5: resource measurements and citywide extrapolation (City area 852.64 km²).
 - Added [09-PHASE-0C-VALIDATION.md](09-PHASE-0C-VALIDATION.md); inventory marks technically validated sources.
 - No `cities/calgary/`, engine, adapter, package/lockfile, workflow, licence, Boston or Seattle changes; no bake or deployment.
+
+## Phase 1 — 2026-12-20
+- `cities/calgary/` (PR #4): city config, registry, SWOB weather, dormant marine, city-local bake (City 3D buildings, City DEM, OSM API).
+
+## Phase 1.1 — 2026-12-20
+- Decisions LC-024 … LC-028; docs close-out for Phase 1; inventory marks Phase 1 sources.
+- Attribution: About → Sources lists OSM (ODbL), Overture, OGL–City of Calgary, ECCC.
+- Water: Overture water fetched again (water-only city script); inland water confirmed from OSM and checked against DEM and community boundaries.
+- Extras turned off: celestrak, usgs-earthquakes, inaturalist, jpl-close-approaches; aircraft dormant pending terms.

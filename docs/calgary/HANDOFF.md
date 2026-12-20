@@ -1,21 +1,13 @@
-# Handoff — Phase 0C (API and GIS technical validation)
-
-Read [AGENTS.md](../../AGENTS.md), [status](PROJECT-STATUS.md), [decisions](DECISIONS.md), [integrity policy](06-DATA-INTEGRITY-POLICY.md), [0B discovery](08-PHASE-0B-DATA-DISCOVERY.md) and [0C validation](09-PHASE-0C-VALIDATION.md). This checkpoint stops at the Phase 0C gate.
+# Handoff — Phase 1.1 (Calgary polish)
 
 ## State
-
-- `main` = `87bc045` (0A). PR #2 (0B, `discovery/phase-0b` @ `c46d03b`) was unmerged at 0C start.
-- 0C branch `validation/phase-0c` from `c46d03b`; draft PR base `discovery/phase-0b`. If PR #2 merges first, retarget the 0C PR to `main`.
-- Agent: Claude Code cloud, model `claude-opus-5-5` per session metadata.
+Branch `phase-1.1/calgary-polish` from `main` (`220a9c9`), draft PR → `main`. Decisions LC-024 … LC-028 in [DECISIONS](DECISIONS.md).
 
 ## Environment (Claude Code Cloud, `living-calgary`)
-
-The allowlist was unchanged in 0C. Not allowlisted (owner approval needed): `cdn.proj.org` (CGVD2013/NTv2 grids), `api.open-meteo.com`. Installed with owner approval (LC-018): apt GDAL 3.8.4 / PROJ 9.4.0 / pyproj 3.6.1. The bindings are built for **Python 3.12**, so use `/usr/bin/python3.12` or the venv `.geo/venv-0c` (system site-packages; numpy pinned 1.26.4 for the GDAL ABI). `npm ci` was run (node_modules gitignored). A fresh container needs these installs repeated. No setup script was saved.
+Allowlist adds `extensions.duckdb.org` (HTTPS only; DuckDB's default extension URL is plain HTTP, so `overture_water.py` sets an https repository; a fresh container may need the extensions pre-downloaded into `~/.duckdb/extensions/v2.0.1/linux_amd64/`). The proxy injects a placeholder AWS key, so S3 reads use an explicit anonymous DuckDB secret. GDAL needs `/usr/bin/python3.12`; the bake venv uses system site packages (`CALGARY_VENV`).
 
 ## Reproduce
-
-See [experiments/phase-0c/README.md](../../experiments/phase-0c/README.md). Raw data lands in `experiments/phase-0c/_work/` (gitignored) and is never committed (LC-019). Portal attachment URLs redirect to 300 s signed S3 URLs; `common.signed()` resolves them fresh.
+`CITY=calgary npm run bake` (≈1 min once raw data is cached under `.geo/calgary/`; first run downloads the 369 MB 3D buildings zip and 15 DEM sections). `CITY=calgary npm run build && CITY=calgary npm start`. Headless screenshots need `sessionStorage['lb.force']='1'` (software WebGL).
 
 ## Next (only after owner approval)
-
-Phase 1 scope per 09 §7. Creating `cities/calgary/`, engine changes (ENG-08–12), production adapters, a full bake, paid services and deployment all still require explicit approval.
+Aircraft source (LC-026); City OGL reply (LC-027); daytime render (wait for daylight; an engine time override would be an engine change).

@@ -16,7 +16,10 @@
     "license": "Open Government Licence - City of Calgary (attribution required). LC-019: licence fit for public redistribution is an OPEN RISK to re-check before any deployment.",
     "class": "live",
     "status": "integrated",
-    "tested": { "at": "2026-12-20", "result": "Phase 0C E3: feed decoded; vehicle positions are buses only, CTrain appears only in Trip Updates" },
+    "tested": {
+      "at": "2026-12-20",
+      "result": "Phase 0C E3: feed decoded; vehicle positions are buses only, CTrain appears only in Trip Updates"
+    },
     "limitations": "CTrain is drawn as static track and stations only in v1 (no train motion).",
     "adapter": "server/src/adapters/transit/gtfs-rt.ts"
   },
@@ -25,7 +28,7 @@
     "name": "Current weather at Calgary Int'l",
     "provider": "Environment and Climate Change Canada (MSC GeoMet SWOB)",
     "category": "environment",
-    "docs": "https://eccc-msc.github.io/open-data/msc-geomet/readme_en/",
+    "docs": "https://eccc-msc.github.io/open-data/en/licence/",
     "endpoint": "https://api.weather.gc.ca/collections/swob-realtime/items?msc_id-value=3031094",
     "dataType": "SWOB-ML surface observation (JSON)",
     "coverage": "One station, CALGARY INT'L CS (MSC 3031094), 8.6 km NE of the model centre",
@@ -37,11 +40,99 @@
     "license": "ECCC Data Servers End-use Licence (Open Government Licence - Canada terms); attribution required.",
     "class": "live",
     "status": "integrated",
-    "tested": { "at": "2026-12-20", "result": "Phase 0C E4: 1-min records; temperature, humidity, wind, pressure and precipitation complete; visibility and cloud absent" },
+    "tested": {
+      "at": "2026-12-20",
+      "result": "Phase 0C E4: 1-min records; temperature, humidity, wind, pressure and precipitation complete; visibility and cloud absent"
+    },
     "limitations": "Observed at the airport, not Downtown. No cloud cover or visibility, so the sky condition is only inferred from precipitation.",
     "adapter": "cities/calgary/adapters/env/weather.ts"
   },
-  { "id": "aisstream", "name": "Ships (AIS)", "provider": "aisstream.io", "category": "sea", "license": "n/a", "class": "live", "status": "rejected", "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.", "adapter": "cities/calgary/adapters/sea/ais.ts" },
-  { "id": "aishub", "name": "Ships (AIS)", "provider": "AISHub", "category": "sea", "license": "n/a", "class": "live", "status": "rejected", "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.", "adapter": "cities/calgary/adapters/sea/ais.ts" },
-  { "id": "openwaters", "name": "Ships (AIS)", "provider": "Open Waters", "category": "sea", "license": "n/a", "class": "live", "status": "rejected", "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.", "adapter": "cities/calgary/adapters/sea/ais.ts" }
+  {
+    "id": "aisstream",
+    "name": "Ships (AIS)",
+    "provider": "aisstream.io",
+    "category": "sea",
+    "license": "n/a",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.",
+    "adapter": "cities/calgary/adapters/sea/ais.ts"
+  },
+  {
+    "id": "aishub",
+    "name": "Ships (AIS)",
+    "provider": "AISHub",
+    "category": "sea",
+    "license": "n/a",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.",
+    "adapter": "cities/calgary/adapters/sea/ais.ts"
+  },
+  {
+    "id": "openwaters",
+    "name": "Ships (AIS)",
+    "provider": "Open Waters",
+    "category": "sea",
+    "license": "n/a",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Calgary is inland; marine is off (LC-020). Replaced by a dormant feed.",
+    "adapter": "cities/calgary/adapters/sea/ais.ts"
+  },
+  {
+    "id": "aircraft",
+    "name": "Aircraft (ADS-B)",
+    "provider": "adsb.fi / adsb.lol",
+    "category": "extra",
+    "license": "not assessed for Calgary",
+    "class": "live",
+    "status": "unavailable",
+    "limitations": "Off until the data terms are confirmed for a public, non-commercial site (adsb.fi: \"personal, non-commercial use only\"; adsb.lol terms unread) and its host is allowlisted (LC-026).",
+    "adapter": "cities/calgary/adapters/extras/off.ts"
+  },
+  {
+    "id": "celestrak",
+    "name": "Satellites",
+    "provider": "CelesTrak",
+    "category": "extra",
+    "license": "not assessed for Calgary",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Boston-era extra, turned off for Calgary v1 (LC-025): host not allowlisted, not a Calgary v1 layer.",
+    "adapter": "cities/calgary/adapters/extras/off.ts"
+  },
+  {
+    "id": "usgs-earthquakes",
+    "name": "Earthquakes",
+    "provider": "USGS",
+    "category": "extra",
+    "license": "not assessed for Calgary",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Boston-era extra, turned off for Calgary v1 (LC-025): host not allowlisted, not a Calgary v1 layer.",
+    "adapter": "cities/calgary/adapters/extras/off.ts"
+  },
+  {
+    "id": "inaturalist",
+    "name": "Wildlife sightings",
+    "provider": "iNaturalist",
+    "category": "extra",
+    "license": "not assessed for Calgary",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Boston-era extra, turned off for Calgary v1 (LC-025): host not allowlisted, not a Calgary v1 layer.",
+    "adapter": "cities/calgary/adapters/extras/off.ts"
+  },
+  {
+    "id": "jpl-close-approaches",
+    "name": "Asteroid close approaches",
+    "provider": "NASA JPL",
+    "category": "extra",
+    "license": "not assessed for Calgary",
+    "class": "live",
+    "status": "rejected",
+    "limitations": "Boston-era extra, turned off for Calgary v1 (LC-025): host not allowlisted, not a Calgary v1 layer.",
+    "adapter": "cities/calgary/adapters/extras/off.ts"
+  }
 ]
