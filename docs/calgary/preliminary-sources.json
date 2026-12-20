@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "inventory_kind": "documentation-discovery",
   "runtime_registration": false,
   "prepared_on": "2026-12-19",
-  "source_count": 28,
+  "source_count": 36,
   "unknown_value_policy": "Unknown values remain null. Candidate labels and hypotheses are not confirmed source metadata.",
-  "validation_note": "Portal HEAD was denied by the local network proxy; no source validation occurred.",
+  "validation_note": "No source is technically validated. No data files downloaded; only metadata JSON, two metadata PDFs, licence pages and SODA count/extent aggregates.",
   "sources": [
     {
       "source_id": "calgary-3d-buildings",
@@ -43,7 +43,45 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "3D Buildings - Citywide",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/cchr-krqg",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/cchr-krqg.json (metadata, fetched)",
+          "https://data.calgary.ca/resource/cchr-krqg.json (SODA attribute table; count queries only)",
+          "Attachment Buildings_3D.gdb.zip, Multipatch file geodatabase, stated 0.35 GB: https://data.calgary.ca/api/views/cchr-krqg/files/33eaa584-0e5f-4c70-a093-b222d3077a2f?download=true&filename=Buildings_3D.gdb.zip (NOT downloaded)",
+          "Attachment Buildings.dwg.zip, AutoCAD, stated 1.17 GB (NOT downloaded)",
+          "Metadata PDF Calgary_3D_Building_Models_Metadata_2020.pdf (read)",
+          "Coverage map PDF (not read)"
+        ],
+        "format": "Portal table: attributes + roof polygon as text and rooftop/ground XYZ points (portal states 'not strictly 3D'); attachment: ESRI Multipatch in file geodatabase (zip); AutoCAD DWG (zip)",
+        "horizontal_crs": "EPSG:3776 NAD83 (original) / Alberta 3TM 114W, metres",
+        "vertical_datum": "CGVD28, orthometric metres; geoid model GSD95 (per metadata PDF dated 2022-04-03)",
+        "downtown_coverage": "YES (metadata-level): 8,589 structures with rooftop point inside proposed bbox (SODA count, bbox converted to 3TM with local TM formula, ~1 m approx.); stage CONSTRUCTED 8362 / NEW 206 / CHANGED 21; max height_max 243.14 m; ground z 1033.72–1086.49 m; max rooftop z 1289.4 m",
+        "update_cadence": "Annual (portal); LiDAR capture Aug 8–21 2018 citywide with Oct 1–4 2020 update areas (portal + PDF)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "Unknown in MB: citywide GDB zip stated 0.35 GB for 468,369 rows; downtown is 8,589 rows (~1.8% by count) — size scaling not assumed",
+        "last_updated": "Portal rows updated 2026-12-18; metadata PDF updated 2022-04-03; all downtown rows share create_dt_utc 20250411172304",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "approx_size_downtown_mb": "Multipatch vertex density downtown differs from citywide average; requires 0C clip"
+        },
+        "licence_conflict": "OPEN QUESTION: metadata PDF states 'COPYRIGHT © 2020 The City of Calgary. All rights reserved ... without the written consent ... and a license agreement', while the portal record points to OGL–City of Calgary v2.1. Precedence not established.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-building-footprints",
@@ -81,7 +119,40 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Buildings",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/uc4c-6kbd",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/uc4c-6kbd.json (metadata, fetched)"
+        ],
+        "format": "SODA/Socrata dataset, multipolygon roof outlines (DAS Building Roof Outline layer); exports per portal",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable (2D roof outlines); no height attribute among columns",
+        "downtown_coverage": "YES: 9,588 features within_box proposed bbox (SODA count)",
+        "update_cadence": "Quarterly (portal)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "9,588 features; MB not measured",
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "vertical_datum": "No elevation attributes in schema"
+        },
+        "notes": "These are roof outlines from aerial photos (±15 cm per portal), not ground footprints.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-dem",
@@ -119,7 +190,43 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Digital Elevation Model (DEM) - ASCII 2m",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/eink-tu9p",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/eink-tu9p.json (fetched)",
+          "Blob Calgary_LIDAR_DEM_2022-2024_2m_citywide_tif_asc.zip, 1,312,559,184 bytes (NOT downloaded)",
+          "Attachment Calgary_LIDAR_DEM_2022-2024_2m_split_by_ATS_Sections_csv_asc.zip, stated 1.5 GB, tiled by ATS section (NOT downloaded) — candidate for a bounded downtown subset",
+          "Metadata PDF Calgary_LIDAR_DEM_Metadata_2024.pdf (read)",
+          "1 m / 20 cm DEMs via cityonline.calgary.ca (not reviewed; possibly paid/registered)"
+        ],
+        "format": "GeoTIFF + ArcGrid ASCII (citywide zip); CSV .xyz + ASCII tiled by ATS section (second zip)",
+        "horizontal_crs": "EPSG:3776 NAD83 (original) / Alberta 3TM 114W, metres",
+        "vertical_datum": "CGVD28 orthometric metres, geoid GSD95 (metadata PDF updated 2025-03-25)",
+        "downtown_coverage": "YES (stated citywide bare-earth coverage within city limits); not verified against bbox raster",
+        "update_cadence": "Irregular; captures May 26–30 2022, update areas June 12–14 2024",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "ESTIMATE (arithmetic, not measured): 10.77 km² / 4 m² ≈ 2.7 M cells ≈ 10.8 MB as float32 uncompressed",
+        "last_updated": "Portal 'Date of Last Update' 2024-06; blob uploaded 2020-12-14 per rowsUpdatedAt (inconsistent with 2022–2024 filename) — OPEN QUESTION",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "notes": "Bare earth: buildings/bridges interpolated. Vertical accuracy ±5 cm (95%) on hard surfaces per PDF.",
+        "licence_conflict": "OPEN QUESTION: same 'All rights reserved' notice in metadata PDF vs OGL on portal.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-community-boundaries",
@@ -157,7 +264,38 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Community Boundaries (map view of surr-xmvs 'Community District Boundaries')",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/ab7m-fwn6",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/ab7m-fwn6.json (fetched)",
+          "https://data.calgary.ca/resource/surr-xmvs.json (SODA; name/extent queries used)"
+        ],
+        "format": "Socrata multipolygon dataset",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "YES: defines DNC, DNE, DNW, EAU, CHN and BLN polygons (modified 2023-01/02)",
+        "update_cadence": "Irregular",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "5–6 polygons",
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-parks",
@@ -195,7 +333,40 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Parks inside the City of Calgary",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/g9tt-m7s3",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/g9tt-m7s3.json (metadata, fetched)"
+        ],
+        "format": "Socrata multipolygon dataset",
+        "horizontal_crs": null,
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "YES: 74 features within_box proposed bbox",
+        "update_cadence": "Monthly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "74 polygons",
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "horizontal_crs": "Map Projection field absent in this record; SODA geometry is served as WGS84 lon/lat but CRS not stated by provider"
+        },
+        "notes": "Licence URL is in custom fields; top-level license/attribution fields are empty — attribution wording falls back to OGL default.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-pathways",
@@ -233,7 +404,39 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Parks Pathways",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/grtb-2v3j",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/grtb-2v3j.json (metadata, fetched)"
+        ],
+        "format": "Socrata map view",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": null,
+        "update_cadence": "Weekly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-17",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "downtown_coverage": "Map view; underlying dataset id not resolved in 0B; Phase 1 relevance P1/P2"
+        },
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-hydrology",
@@ -271,7 +474,38 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Hydrology - Line",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/5fk8-xqeu",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/5fk8-xqeu.json (metadata, fetched)"
+        ],
+        "format": "Socrata line dataset",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable (2D)",
+        "downtown_coverage": "YES: 18 line features within_box proposed bbox",
+        "update_cadence": "Irregular",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "18 lines",
+        "last_updated": "Rows updated 2016-09-07 (stale)",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "notes": "Describes the boundary between freehold/private land and the rivers (a cadastral river boundary), NOT a water-surface, bank-slope or bathymetry model.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "openstreetmap",
@@ -309,7 +543,38 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "OpenStreetMap",
+        "provider": "OpenStreetMap Foundation / contributors",
+        "documentation_url": "https://www.openstreetmap.org/copyright",
+        "licence": {
+          "name": "Open Data Commons Open Database License (ODbL)",
+          "url": "https://www.openstreetmap.org/copyright",
+          "terms_summary": "Copy/distribute/adapt with credit; derived databases distributed only under ODbL (share-alike).",
+          "attribution_text": "© OpenStreetMap contributors (and state data available under ODbL)",
+          "evidence": "Copyright page retrieved 2026-12-20T02:15:44Z"
+        },
+        "endpoint_candidates": [],
+        "format": "Varies by extract; not selected",
+        "horizontal_crs": null,
+        "vertical_datum": null,
+        "downtown_coverage": null,
+        "update_cadence": null,
+        "auth_requirements": null,
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "endpoint_candidates": "Extract provider (e.g. regional PBF) not selected; overpass-api.de blocked by proxy 2026-12-20T02:12:43Z",
+          "downtown_coverage": "Not measured"
+        },
+        "notes": "Official City Street Centreline (OGL) is the preferred road source; OSM is fallback for features the City lacks. ODbL share-alike must be reviewed before mixing.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "overture-maps",
@@ -347,7 +612,36 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Overture Maps",
+        "provider": "Overture Maps Foundation",
+        "documentation_url": "https://docs.overturemaps.org/attribution/",
+        "licence": {
+          "name": "Per-theme; Buildings theme ODbL (© OpenStreetMap contributors) plus CC BY 4.0 components (e.g. Esri Community Maps)",
+          "url": "https://docs.overturemaps.org/attribution/",
+          "evidence": "Attribution page retrieved 2026-12-20T02:15:45Z"
+        },
+        "endpoint_candidates": [],
+        "format": null,
+        "horizontal_crs": null,
+        "vertical_datum": null,
+        "downtown_coverage": null,
+        "update_cadence": null,
+        "auth_requirements": null,
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "endpoint_candidates": "Release/bucket not selected; not needed while official City 3D exists",
+          "downtown_coverage": "Not measured"
+        },
+        "notes": "Deferred: fallback only.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-static-gtfs",
@@ -385,7 +679,39 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Calgary Transit Scheduling Data",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/npk7-z3bj",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/npk7-z3bj.json (fetched)",
+          "Blob CT_GTFS.zip, blobId 34c31957-8a40-4047-8c26-f372ff7f6e10, 21,592,837 bytes (NOT downloaded; exact download URL to be confirmed in 0C)"
+        ],
+        "format": "GTFS Schedule ZIP",
+        "horizontal_crs": "WGS84 lat/lon per GTFS spec (not provider-stated)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "Expected YES (citywide network); not verified without opening feed",
+        "update_cadence": "Irregular",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "Feed is citywide only: 21.6 MB zip",
+        "last_updated": "View modified 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "notes": "Provider marks 'Dataset contains geospatial information: No'.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-vehicle-positions",
@@ -423,7 +749,40 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Calgary Transit Realtime Vehicle Positions GTFS-RT",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/am7c-qe3u",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/am7c-qe3u.json (fetched)",
+          "Portal blob download (URL form to confirm in 0C; feed NOT fetched in 0B)"
+        ],
+        "format": "GTFS-realtime protobuf (.pb blob on portal)",
+        "horizontal_crs": "WGS84 per GTFS-RT spec (not provider-stated)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "UNKNOWN: feed not opened; CTrain vs bus presence unverified",
+        "update_cadence": "Continuous; temporal resolution 30 seconds (portal)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "Citywide snapshot blob size in metadata: 12,161 bytes",
+        "last_updated": "View modified 2026-12-20T02:13Z (continuous)",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "attribution_link": "http://www.calgarytransit.com",
+        "open_question": "Metadata blob of 12,161 bytes is small for a full bus+CTrain fleet; whether CTrain vehicles are present is the key 0C test.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-trip-updates",
@@ -461,7 +820,39 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Calgary Transit Realtime Trip Updates GTFS-RT",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/gs4m-mdc2",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/gs4m-mdc2.json (fetched)",
+          "Portal blob download (URL form to confirm in 0C; feed NOT fetched in 0B)"
+        ],
+        "format": "GTFS-realtime protobuf (.pb blob on portal)",
+        "horizontal_crs": "WGS84 per GTFS-RT spec (not provider-stated)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "UNKNOWN: feed not opened",
+        "update_cadence": "Continuous; temporal resolution 30 seconds (portal)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "Citywide snapshot blob size in metadata: 741,376 bytes",
+        "last_updated": "View modified 2026-12-20T02:13Z (continuous)",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "attribution_link": "http://www.calgarytransit.com",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-service-alerts",
@@ -499,7 +890,39 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Calgary Transit Realtime Service Alerts GTFS-RT",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/jhgn-ynqj",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/jhgn-ynqj.json (fetched)",
+          "Portal blob download (URL form to confirm in 0C; feed NOT fetched in 0B)"
+        ],
+        "format": "GTFS-realtime protobuf (.pb blob on portal)",
+        "horizontal_crs": "WGS84 per GTFS-RT spec (not provider-stated)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "UNKNOWN: feed not opened",
+        "update_cadence": "Continuous; temporal resolution 30 seconds (portal)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "Citywide snapshot blob size in metadata: 3,194 bytes",
+        "last_updated": "View modified 2026-12-20T02:13Z (continuous)",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "attribution_link": "http://www.calgarytransit.com",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-traffic-incidents",
@@ -537,7 +960,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-traffic-cameras",
@@ -575,7 +1002,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "eccc-weather",
@@ -613,7 +1044,42 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "MSC GeoMet-OGC-API: climate-hourly / climate-daily and swob-realtime collections",
+        "provider": "Environment and Climate Change Canada (MSC)",
+        "documentation_url": "https://api.weather.gc.ca/collections",
+        "licence": {
+          "name": "Environment and Climate Change Canada Data Servers End-use Licence",
+          "version": "2.1.1 (August 2026)",
+          "url": "https://eccc-msc.github.io/open-data/en/licence/",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute; must attribute originator and link licence where possible; weather alerts must not be altered in content or intent.",
+          "attribution_text": "Data Source: Environment and Climate Change Canada  (fallback: 'Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.')",
+          "evidence": "Licence page retrieved 2026-12-20T02:18:34Z"
+        },
+        "endpoint_candidates": [
+          "https://api.weather.gc.ca/collections/climate-hourly/items (OGC API Features)",
+          "https://api.weather.gc.ca/collections/swob-realtime/items",
+          "https://api.weather.gc.ca/collections/swob-stations/items"
+        ],
+        "format": "GeoJSON via OGC API - Features",
+        "horizontal_crs": "WGS84 lon/lat (GeoJSON)",
+        "vertical_datum": null,
+        "downtown_coverage": "NO station inside proposed bbox. Nearest stations found (bbox -114.25,50.95,-113.9,51.15): CALGARY INT'L CS (climate 3031094, WMO 71393, SWOB CPCI), CALGARY (3031092, NAV CANADA CYYC), COP UPPER (3031875). Last hourly 2026-12-17 in climate archive.",
+        "update_cadence": "SWOB real-time (interval per station not reviewed); climate-hourly archive lags (latest 2026-12-17 at retrieval)",
+        "auth_requirements": "None observed",
+        "approx_size_downtown": null,
+        "last_updated": "climate-hourly temporal extent 1953-01-01 → open",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "vertical_datum": "Station elevations not reviewed",
+          "approx_size_downtown": "Point observations; size negligible"
+        },
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "wsc-water",
@@ -651,7 +1117,41 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Hydrometric Data - Real-time (hydrometric-realtime) / station 05BH004 BOW RIVER AT CALGARY",
+        "provider": "Water Survey of Canada (ECCC)",
+        "documentation_url": "https://wateroffice.ec.gc.ca/report/real_time_e.html?stn=05BH004",
+        "licence": {
+          "name": "Environment and Climate Change Canada Data Servers End-use Licence",
+          "version": "2.1.1 (August 2026)",
+          "url": "https://eccc-msc.github.io/open-data/en/licence/",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute; must attribute originator and link licence where possible; weather alerts must not be altered in content or intent.",
+          "attribution_text": "Data Source: Environment and Climate Change Canada  (fallback: 'Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.')",
+          "evidence": "Licence page retrieved 2026-12-20T02:18:34Z"
+        },
+        "endpoint_candidates": [
+          "https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=05BH004",
+          "https://api.weather.gc.ca/collections/hydrometric-stations/items/05BH004 (fetched)"
+        ],
+        "format": "GeoJSON via OGC API; fields DATETIME, DATETIME_LST, LEVEL, DISCHARGE + symbol flags",
+        "horizontal_crs": "WGS84 lon/lat (GeoJSON)",
+        "vertical_datum": "05BH004: 'ASSUMED DATUM' (station record) — stage is NOT referenced to CGVD28/CGVD2013 and cannot be placed on the DEM without a validated tie",
+        "downtown_coverage": "YES for Bow: 05BH004 at -114.0515, 51.0503 (inside bbox), Active, real-time. Elbow: NO downtown gauge; active Elbow stations 05BJ001 (below Glenmore Dam) and 05BJ010 (at Sarcee Bridge) are outside the bbox",
+        "update_cadence": "Real-time, last 30 days retained in collection (interval not reviewed)",
+        "auth_requirements": "None observed",
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "last_updated": "Observations not queried in 0B"
+        },
+        "notes": "Drainage area gross 7874 km². Real-time values are provisional per WSC practice (not re-verified on page; page text not machine-readable).",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "open-meteo",
@@ -689,7 +1189,38 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": "Open-Meteo Weather API",
+        "provider": "Open-Meteo",
+        "documentation_url": "https://open-meteo.com/en/terms",
+        "licence": {
+          "name": "CC BY 4.0 (API data) + Terms of Use",
+          "url": "https://open-meteo.com/en/licence",
+          "terms_summary": "Free API: non-commercial only, <10,000 calls/day, 5,000/h, 600/min; commercial use requires paid plan. Must link next to displayed data.",
+          "attribution_text": "Weather data by Open-Meteo.com (linked to https://open-meteo.com/)",
+          "evidence": "Licence + terms pages retrieved 2026-12-20T02:15:44Z"
+        },
+        "endpoint_candidates": [],
+        "format": "JSON",
+        "horizontal_crs": "WGS84",
+        "vertical_datum": null,
+        "downtown_coverage": "Model grid; point query any location (ESTIMATED basis, not observed)",
+        "update_cadence": null,
+        "auth_requirements": "None for free tier; API key for commercial",
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "vertical_datum": "Not applicable",
+          "last_updated": "Continuous model service"
+        },
+        "notes": "Basis must be 'estimated'. Non-commercial limit is an owner decision point.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "metadata_reviewed": true,
+      "technically_validated": false
     },
     {
       "source_id": "alberta-environmental-monitoring",
@@ -727,7 +1258,32 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": {
+        "official_title": null,
+        "provider": "Government of Alberta",
+        "documentation_url": "https://www.alberta.ca/air-quality-health-index",
+        "licence": null,
+        "endpoint_candidates": [],
+        "format": null,
+        "horizontal_crs": null,
+        "vertical_datum": null,
+        "downtown_coverage": null,
+        "update_cadence": null,
+        "auth_requirements": null,
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "official_title": "AQHI information page reached (200) but data portal/terms page not located in 0B",
+          "licence": "Provincial data terms not located"
+        },
+        "notes": "Gap; ECCC AQHI collection (eccc-aqhi) covers Calgary as primary candidate.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "gap",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-flood-maps",
@@ -765,7 +1321,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-snow-clearing-lines",
@@ -803,7 +1363,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-311",
@@ -841,7 +1405,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-building-permits",
@@ -879,7 +1447,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-development-permits",
@@ -917,7 +1489,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-property-assessments",
@@ -955,7 +1531,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-community-profiles",
@@ -993,7 +1573,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "statistics-canada",
@@ -1031,7 +1615,11 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
     },
     {
       "source_id": "calgary-historic-city-limits",
@@ -1069,7 +1657,499 @@
           "phase": "0A",
           "verification": "discovery_only"
         }
-      ]
+      ],
+      "phase0b": null,
+      "phase0b_status": "not_reviewed_out_of_phase0b_scope",
+      "metadata_reviewed": false,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-city-boundary",
+      "candidate_label": "City Boundary",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/7t9h-2z9s",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "City Boundary",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/7t9h-2z9s",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/7t9h-2z9s.json (metadata, fetched)"
+        ],
+        "format": "Socrata map/polygon",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "Contains downtown (city limit); used only as overlay/context",
+        "update_cadence": "Irregular (changes only by Municipal Government Board order)",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-street-centreline",
+      "candidate_label": "Street Centreline",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/4dx8-rtm5",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Street Centreline",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/4dx8-rtm5",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/4dx8-rtm5.json (metadata, fetched)"
+        ],
+        "format": "Socrata line dataset",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable (2D)",
+        "downtown_coverage": "YES: 2,517 segments within_box proposed bbox",
+        "update_cadence": "Quarterly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": "2,517 segments",
+        "last_updated": "Rows updated 2026-12-02",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-bridges",
+      "candidate_label": "Bridges",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/vchq-db2i",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Bridges",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/vchq-db2i",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/vchq-db2i.json (metadata, fetched)"
+        ],
+        "format": "Socrata dataset; geometry stored as TEXT column 'multipolygon'",
+        "horizontal_crs": "'WGS84/Web Mercator' (portal field; ambiguous)",
+        "vertical_datum": "Not applicable; no deck elevation/clearance-height geometry columns (posted_clearance is text)",
+        "downtown_coverage": null,
+        "update_cadence": "Monthly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "downtown_coverage": "Geometry is text; within_box query rejected (type mismatch)"
+        },
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-plus15-bridges",
+      "candidate_label": "Plus 15 Bridges",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "physical",
+      "documentation_url": "https://data.calgary.ca/d/fu7z-c7ar",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Plus 15 Bridges",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/fu7z-c7ar",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/fu7z-c7ar.json (metadata, fetched)"
+        ],
+        "format": "Socrata multipolygon",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "YES: 85 features within_box",
+        "update_cadence": "Monthly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "notes": "Plus 15s are also modelled in the 3D buildings per metadata PDF.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-lrt-tracks",
+      "candidate_label": "Tracks - LRT",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "transit",
+      "documentation_url": "https://data.calgary.ca/d/ic67-rkd7",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Tracks - LRT",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/ic67-rkd7",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/ic67-rkd7.json (metadata, fetched)"
+        ],
+        "format": "Socrata line dataset",
+        "horizontal_crs": "'WGS84/Web Mercator' (portal field)",
+        "vertical_datum": "Not applicable (2D; no grade/elevation)",
+        "downtown_coverage": "YES: 628 line features within_box",
+        "update_cadence": "Irregular",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-03",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-lrt-stations",
+      "candidate_label": "Transit LRT Stations",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "transit",
+      "documentation_url": "https://data.calgary.ca/d/2axz-xm4q",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Transit LRT Stations",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/2axz-xm4q",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/2axz-xm4q.json (metadata, fetched)"
+        ],
+        "format": "Socrata point dataset",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "YES: 14 points within_box",
+        "update_cadence": "Monthly",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-01",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "calgary-transit-stops",
+      "candidate_label": "Calgary Transit Stops",
+      "label_status": "OFFICIAL_TITLE_FROM_PORTAL_METADATA",
+      "provider": "City of Calgary",
+      "provider_status": "CONFIRMED_IN_PORTAL_METADATA",
+      "category": "transit",
+      "documentation_url": "https://data.calgary.ca/d/muzh-c9qc",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "OGL_CITY_OF_CALGARY_V2_1_PER_PORTAL",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b": {
+        "official_title": "Calgary Transit Stops",
+        "provider": "The City of Calgary",
+        "documentation_url": "https://data.calgary.ca/d/muzh-c9qc",
+        "licence": {
+          "name": "Open Government Licence – City of Calgary",
+          "version": "2.1",
+          "url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute in any medium; must include provider attribution statement and, where possible, link to licence. Excludes personal information, third-party rights, City names/crests/logos; no endorsement; as-is, no warranty; Alberta law.",
+          "attribution_text": "Contains information licensed under the Open Government Licence – City of Calgary.",
+          "evidence": "Portal dataset metadata custom field 'License URL' + terms page text (version 2.1), retrieved 2026-12-20T02:13:33Z"
+        },
+        "endpoint_candidates": [
+          "https://data.calgary.ca/api/views/muzh-c9qc.json (metadata, fetched)"
+        ],
+        "format": "Socrata point dataset",
+        "horizontal_crs": "EPSG:4326 WGS84 (portal field)",
+        "vertical_datum": "Not applicable",
+        "downtown_coverage": "YES: 531 points within_box",
+        "update_cadence": "Daily",
+        "auth_requirements": "None observed for metadata/SODA reads (anonymous requests succeeded); app-token/rate-limit policy not reviewed",
+        "approx_size_downtown": null,
+        "last_updated": "Rows updated 2026-12-03",
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {},
+        "notes": "Redundant with GTFS stops.txt; cross-check only.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "phase0b_status": "metadata_reviewed",
+      "evidence": [
+        {
+          "kind": "portal_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
+    },
+    {
+      "source_id": "eccc-aqhi",
+      "candidate_label": "AQHI – Observations / Forecasts (Calgary, location IAKID)",
+      "label_status": "OFFICIAL_TITLE_FROM_API",
+      "provider": "Environment and Climate Change Canada",
+      "provider_status": "CONFIRMED",
+      "category": "environment",
+      "documentation_url": "https://api.weather.gc.ca/collections/aqhi-observations-realtime",
+      "documentation_url_status": "VISITED_METADATA_API",
+      "api_endpoint": null,
+      "license_status": "ECCC_DATA_SERVERS_END_USE_LICENCE_2_1_1",
+      "discovery_status": "DISCOVERED_PHASE_0B",
+      "validation_status": "NOT_VALIDATED",
+      "runtime_registration": false,
+      "phase0b_status": "metadata_reviewed",
+      "phase0b": {
+        "official_title": "AQHI – Observations (aqhi-observations-realtime) / AQHI – Forecasts",
+        "provider": "ECCC (MSC)",
+        "documentation_url": "https://api.weather.gc.ca/collections/aqhi-stations",
+        "licence": {
+          "name": "Environment and Climate Change Canada Data Servers End-use Licence",
+          "version": "2.1.1 (August 2026)",
+          "url": "https://eccc-msc.github.io/open-data/en/licence/",
+          "terms_summary": "Worldwide, royalty-free, perpetual, non-exclusive; commercial use allowed; copy/modify/publish/distribute; must attribute originator and link licence where possible; weather alerts must not be altered in content or intent.",
+          "attribution_text": "Data Source: Environment and Climate Change Canada  (fallback: 'Contains information licenced under the Data Server End-use Licence of Environment and Climate Change Canada.')",
+          "evidence": "Licence page retrieved 2026-12-20T02:18:34Z"
+        },
+        "endpoint_candidates": [
+          "https://api.weather.gc.ca/collections/aqhi-observations-realtime/items?location_id=IAKID",
+          "MSC Datamart XML listed in station record (http://dd.meteo.gc.ca/... AQ_OBS_IAKID_CURRENT.xml; not fetched)"
+        ],
+        "format": "GeoJSON (OGC API) / XML (Datamart)",
+        "horizontal_crs": "WGS84",
+        "vertical_datum": null,
+        "downtown_coverage": "City-level AQHI for 'Calgary' (IAKID) aggregating NAPS 90222 NW, 90228 Central, 90229 SE; Calgary Central station position vs bbox not checked",
+        "update_cadence": null,
+        "auth_requirements": "None observed",
+        "approx_size_downtown": null,
+        "last_updated": null,
+        "retrieval_timestamp_utc": "2026-12-20T02:13Z/02:19Z (UTC window; per-request timestamps in 08-PHASE-0B-DATA-DISCOVERY.md evidence log)",
+        "null_reasons": {
+          "update_cadence": "Not stated in collection metadata reviewed",
+          "vertical_datum": "Not applicable"
+        },
+        "notes": "AQHI is an index, not pollutant concentrations.",
+        "downtown_bbox_ref": "ASSUMPTION-DT-1 (pending owner approval)"
+      },
+      "evidence": [
+        {
+          "kind": "api_metadata",
+          "phase": "0B",
+          "verification": "metadata_reviewed"
+        }
+      ],
+      "metadata_reviewed": true,
+      "technically_validated": false
     }
-  ]
+  ],
+  "phase0b": {
+    "updated_on": "2026-12-20",
+    "extent": {
+      "id": "ASSUMPTION-DT-1",
+      "status": "ASSUMPTION — pending owner approval",
+      "bbox_wgs84": {
+        "south": 51.04,
+        "west": -114.1,
+        "north": 51.061,
+        "east": -114.034
+      },
+      "communities": [
+        "DOWNTOWN COMMERCIAL CORE (DNC)",
+        "EAU CLAIRE (EAU)",
+        "CHINATOWN (CHN)",
+        "DOWNTOWN WEST END (DNW)",
+        "DOWNTOWN EAST VILLAGE (DNE)"
+      ],
+      "optional": "BELTLINE (BLN) — extends south bound to 51.0280; owner choice"
+    },
+    "status_values": {
+      "metadata_reviewed": "Provider metadata/terms read with evidence; NOT technically validated",
+      "gap": "Needed source not found/terms not located",
+      "access_blocked": "Provider host refused",
+      "not_reviewed_out_of_phase0b_scope": "Outside downtown P0/P1 scope"
+    },
+    "access_log": [
+      {
+        "utc": "2026-12-20T02:12:42Z",
+        "urls": [
+          "https://data.calgary.ca",
+          "https://www.calgarytransit.com",
+          "https://api.weather.gc.ca",
+          "https://wateroffice.ec.gc.ca",
+          "https://open.canada.ca",
+          "https://overpass-api.de",
+          "https://open-meteo.com",
+          "https://www.alberta.ca",
+          "https://geodiscover.alberta.ca"
+        ],
+        "error": "agent proxy connect_rejected HTTP 403 (host not allowed by session network settings)",
+        "resolution": "Owner approved a personal 'living-calgary' cloud environment allowing official provider hosts; retried directly (no mirrors)"
+      },
+      {
+        "utc": "2026-12-20T02:15:44Z",
+        "urls": [
+          "https://eccc-msc.github.io/open-data/licence/readme_en/"
+        ],
+        "error": "agent proxy connect_rejected HTTP 403",
+        "resolution": "Owner approved host; licence read at /open-data/en/licence/ 02:18:34Z"
+      },
+      {
+        "utc": "2026-12-20T02:15:07Z",
+        "urls": [
+          "https://www.calgarytransit.com/developer-resources.html",
+          "https://www.calgarytransit.com/open-data.html"
+        ],
+        "error": "HTTP 404 from site (guessed paths)",
+        "resolution": "Portal records used as official distribution"
+      }
+    ],
+    "validation_note": "No source is technically validated. No data files downloaded; only metadata JSON, two metadata PDFs, licence pages and SODA count/extent aggregates."
+  }
 }

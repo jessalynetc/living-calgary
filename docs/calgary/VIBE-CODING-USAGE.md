@@ -36,3 +36,29 @@ Actual values only. This is an evidence checkpoint, not a token/billing estimate
 | Documentation/scope review | Recorded in final `documentation_checks` evidence and task report |
 
 Preinstalled dependencies and Boston tiles were used. No Calgary endpoints, GIS conversion, vendor quotas/prices, Claude environment, persistent-host durability or public deployment were validated. Final push/PR results and ending SHA are delivery outcomes recorded by GitHub and the task report; they cannot be inferred from this pre-commit document.
+
+# Vibe Coding usage — Phase 0B
+
+| Metric | Actual value / availability |
+|---|---|
+| Coding agent | Claude Code (cloud session, started from iOS) |
+| Model | `claude-opus-5-5` (session `configured_model` and `last_served_model`) |
+| Sub-agents | 0 |
+| User task prompts | 1 Phase 0B brief + 2 in-session environment approvals (environment creation, licence host) |
+| Input / output tokens | Unavailable: not exposed to the agent |
+| Duration | Session created 2026-12-20T02:12:20Z (session metadata); end time recorded in the PR timestamp |
+| Network requests to providers | Metadata/terms/count requests only (listed in 08 §6); 2 metadata PDFs (~1.2 MB total) |
+| Data file downloads / installs / bakes / deployments | 0 / 0 / 0 / 0 |
+| Files created / modified | 1 created (08 doc); 6 modified (inventory JSON, status, handoff, decisions, changelog, this file) |
+| Cloud environment changes | Created personal environment `living-calgary` (owner-approved), then added one host (owner-approved) |
+
+## Phase 0B validation
+
+| Check | Result |
+|---|---|
+| `preliminary-sources.json` parses; all `technically_validated` false | Passed (36 sources) |
+| Local Markdown links in changed docs | Passed (0 broken) |
+| Diff scope | Only `docs/calgary/` (6 modified, 1 added) |
+| Credential scan (grep for key/token/password/AKIA patterns) | No matches; signed S3 redirect URLs were not recorded |
+| `npm run typecheck` | **Not passable in this environment**: `error TS2688: Cannot find type definition file for 'node'` — `node_modules` absent in fresh container; installing dependencies is out of scope. No source code changed. |
+| `npm test` | **Not run**: `sh: 1: vitest: not found` (same cause) |
