@@ -44,7 +44,7 @@
       "at": "2026-12-20",
       "result": "Phase 0C E4: 1-min records; temperature, humidity, wind, pressure and precipitation complete; visibility and cloud absent"
     },
-    "limitations": "Observed at the airport, not Downtown. No cloud cover or visibility, so the sky condition is only inferred from precipitation.",
+    "limitations": "Observed at the airport, not Downtown. No cloud cover, visibility or present weather (FACT, checked 2026-12-21 in heavy snow). While precipitation is reported, cloud (0.9–1), snowfall (liquid × 10, ESTIMATE) and visibility are inferred and listed in the entity's `estimated` field. The 10-minute gauge often reads 0.0 in snow; the past-hour total is used then.",
     "adapter": "cities/calgary/adapters/env/weather.ts"
   },
   {
