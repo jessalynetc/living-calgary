@@ -1,0 +1,27 @@
+{
+ "features_total_downloaded": 85,
+ "in_bake_frame": 85,
+ "ends": {
+  "touches 2+ buildings": 83,
+  "touches 1 building": 2
+ },
+ "share_of_footprint_inside_buildings": {
+  "median": 0.87,
+  "gt_50pct": 80
+ },
+ "posted_clearance_m": {
+  "present": 82,
+  "missing": 3,
+  "min": 4.0,
+  "median": 4.7,
+  "max": 6.3
+ },
+ "walkway_top_above_a_connected_roof_ESTIMATE_deck_3_5m": 5,
+ "examples_short": [
+  "Western Canadian Place - 9th Ave Sidewalk",
+  "Artium 1 - Atrium 2",
+  "CBE - Delta Bow Valley",
+  "Rocky Mountain Plaza - CBE",
+  "Bow Valley College (N) - YWCA"
+ ]
+}

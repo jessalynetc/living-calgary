@@ -27,18 +27,18 @@
   ],
   "view": {
     "open": {
-      "x": 0,
-      "z": 300,
-      "dist": 2600,
-      "az": 20,
-      "tilt": 32
+      "x": 23,
+      "z": 123,
+      "dist": 2487,
+      "az": 254,
+      "tilt": 6
     },
     "openPhone": {
-      "x": 0,
-      "z": 300,
-      "dist": 3400,
-      "az": 20,
-      "tilt": 34
+      "x": 150,
+      "z": 60,
+      "dist": 2900,
+      "az": 254,
+      "tilt": 7
     }
   },
   "places": [
@@ -76,11 +76,12 @@
         "Overture Maps Foundation",
         "https://docs.overturemaps.org/attribution/"
       ],
-      " (base theme: © OpenStreetMap contributors, ODbL). Buildings, ground elevation and transit: contains information licensed under the ",
+      " (base theme: © OpenStreetMap contributors, ODbL). City data: contains information licensed under the ",
       [
         "Open Government Licence – City of Calgary",
         "https://data.calgary.ca/stories/s/Open-Calgary-Terms-of-Use/u45n-7awa"
       ],
+      " (buildings, ground elevation, transit, river pathways and bridges, Plus 15)",
       ". Weather: ",
       [
         "Environment and Climate Change Canada",
@@ -91,9 +92,10 @@
     "buildingCore": "Shape and height: City of Calgary 3D Buildings (Open Government Licence – City of Calgary)",
     "buildingRest": "Footprint: City of Calgary 3D Buildings, or OpenStreetMap where the City has none. Height: City model where known, otherwise estimated",
     "form": "Buildings and ground are from City of Calgary open data; streets and parks from OpenStreetMap; colours, windows and trees are stylized.",
-    "about": "A small model of Calgary's core, Downtown and the Beltline, kept moving by open city data. Calgary Transit buses are real and shown where they last reported, a few seconds behind. The CTrain network is drawn as its tracks and stations only; trains are not shown moving. The weather is observed at Calgary International Airport, 8.6 km to the north-east, and the sun follows the real one. The Bow and Elbow rivers and the ground come from City of Calgary elevation data and OpenStreetMap; the rivers are shapes only, with no live water level.",
+    "about": "A small model of Calgary's core, Downtown and the Beltline, kept moving by open city data. Calgary Transit buses are real and shown where they last reported, a few seconds behind. The weather is observed at Calgary International Airport, 8.6 km to the north-east, and the sun follows the real one. The Bow and Elbow rivers and the ground come from City of Calgary elevation data and OpenStreetMap; the rivers are shapes only, with no live water level.",
     "aboutIf": {
-      "aircraft": "Aircraft around Calgary are real too, from community ADS-B receivers, shown for personal use only."
+      "aircraft": "Aircraft around Calgary are real too, from community ADS-B receivers, shown for personal use only.",
+      "ctrain-scheduled": "CTrains are scheduled, not live: Calgary Transit publishes no live train positions, so each train is placed where the published timetable says it should be, and delays are not shown."
     },
     "creditsIf": {
       "aircraft": [
@@ -103,7 +105,81 @@
           "https://adsb.fi/"
         ],
         " (personal, non-commercial use). "
+      ],
+      "ctrain-scheduled": [
+        "CTrain timetable: Calgary Transit static GTFS (Open Government Licence – City of Calgary). "
+      ]
+    },
+    "legend": {
+      "scheduled": [
+        "Scheduled, not live",
+        "placed from the published timetable (CTrain)"
       ]
     }
+  },
+  "atmosphere": {
+    "fog": 0.6,
+    "fogTint": [
+      0.88,
+      0.97,
+      1.12
+    ],
+    "exposure": 0.92
+  },
+  "sky": {
+    "keys": [
+      {
+        "a": -0.5,
+        "hor": [
+          0.88,
+          0.58,
+          0.6
+        ],
+        "zen": [
+          0.12,
+          0.2,
+          0.46
+        ]
+      },
+      {
+        "a": 4,
+        "hor": [
+          0.9,
+          0.7,
+          0.7
+        ],
+        "zen": [
+          0.22,
+          0.34,
+          0.62
+        ]
+      },
+      {
+        "a": 12,
+        "hor": [
+          0.76,
+          0.82,
+          0.9
+        ],
+        "zen": [
+          0.22,
+          0.44,
+          0.76
+        ]
+      },
+      {
+        "a": 28,
+        "hor": [
+          0.74,
+          0.84,
+          0.93
+        ],
+        "zen": [
+          0.22,
+          0.47,
+          0.8
+        ]
+      }
+    ]
   }
 }

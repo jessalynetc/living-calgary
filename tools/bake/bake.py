@@ -419,6 +419,9 @@ def style(hood, h, area, cls, sub, rnd):
     return 'stone' if rnd < .5 else ('modern' if rnd < .8 else 'brick')
 
 # Named landmarks get their own materials (tints: 3 white steeple or tower, 9 white structure): bake.json "landmarks"
+# bake.json "min_height": true raises a building's base to its min_height (skywalks, overhangs); "max_height" lifts the
+# 120 m cap (at most 255, the tile format's limit). Both default off, so existing cities bake exactly as before.
+MIN_H = bool(BAKE.get('min_height', False)); MAX_H = float(min(255, BAKE.get('max_height', 120)))
 LANDMARKS = [(re.compile(p, re.I), sty, tint) for p, sty, tint in BAKE.get('landmarks', [])]
 def landmark(nm):
     for rx, sty, tint in LANDMARKS:
@@ -538,15 +541,16 @@ def building_tile(tx, ty):
             elif BAREA[k] < 45: h = 3.4
             elif BAREA[k] < 240: h = 6.8 + rnd01(x, n) * 2.2
             else: h = 8.0
-        h = float(np.clip(h, 2.6, 120)); r = rnd01(x, n)
+        h = float(np.clip(h, 2.6, MAX_H)); r = rnd01(x, n)
+        lift = float(minh) if (MIN_H and minh and 0 < minh < h - 1) else 0.0
         lm = landmark(nm)
         for p in polys(g):
             c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
             sty_name, tint = lm if lm else (style(hood, h, area, bcls, sub or '', r), 0)
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
-            rec(*p.bounds, z0, z0 + h, nm)
-            pitched = (sty in (0, 1, 3) and area < 500 and o[3] and area / o[3] > 0.58 and 4.0 < h < 14.5 and o[2] > 3.8 and tint == 0)
+            rec(*p.bounds, z0 + lift, z0 + h, nm)
+            pitched = not lift and (sty in (0, 1, 3) and area < 500 and o[3] and area / o[3] > 0.58 and 4.0 < h < 14.5 and o[2] > 3.8 and tint == 0)
             if pitched:
                 rise = min(o[2] * .38, h * .38, 3.6) * (0.65 + r * .35); rise = min(rise, max(1.0, h - 2.6)); hip = 0.0 if r < .65 else min(.28, o[2] / o[1] * .38)
                 ps = p.simplify(0.6)
@@ -557,7 +561,7 @@ def building_tile(tx, ty):
             else:
                 ps = p.simplify(0.35)
                 if ps.geom_type != 'Polygon' or not ps.is_valid: ps = p
-                v, t = extrude(ps, z0, z0 + h); B.add(v, z0, sty, r, t, z0 + h, ox, on, tint)
+                v, t = extrude(ps, z0 + lift, z0 + h); B.add(v, z0 + lift, sty, r, t, z0 + h, ox, on, tint)
             emit_mid(p, z0, z0 + (h if sty else h * .9), sty, r, tint)
 
     out = None

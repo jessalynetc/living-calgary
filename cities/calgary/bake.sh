@@ -30,6 +30,18 @@ if [ ! -s "$G/ras/dtm10f.npy" ]; then
   "$PY" $C/bake/dem_dtm.py "$G/dem/dem_bbox_3776.tif" "$G/ras"
   "$PY" $B/fill_dtm.py "$G/ras"
 fi
+# Phase 2A: Plus 15 blocks out of the buildings, City river pathways and pedestrian bridge labels in (see the script)
+# extent comes from city.json bounds via the grid bbox (S W N E), padded like osm_extract: no coordinates here
+mkdir -p "$G/p2a"; set -- $BB; BOX="$(awk -v s=$1 -v w=$2 -v n=$3 -v e=$4 'BEGIN{printf "%.4f,%.4f,%.4f,%.4f", n+0.015, w-0.015, s-0.015, e+0.015}')"
+Q='$limit=50000&$where=within_box'
+get "https://data.calgary.ca/resource/fu7z-c7ar.geojson?${Q}(polygon,$BOX)" "$G/p2a/fu7z-c7ar.geojson"
+get "https://data.calgary.ca/resource/qndb-27qm.geojson?${Q}(the_geom,$BOX)" "$G/p2a/qndb-27qm.geojson"
+get "https://data.calgary.ca/resource/vchq-db2i.json?\$limit=5000" "$G/p2a/vchq-db2i.json"
+# LC-051: structures stored as TIN meshes (Calgary Tower) cut into raised parts; only those, nothing else
+"$PY" $C/bake/tin_landmarks.py "$G/bld/bld/Buildings_3D.gdb.zip" $BB "$G/p2a/tin.json"
+"$PY" $C/bake/calgary_layers.py "$G" "$G/p2a"
+# Phase 2A T3: CTrain timetable for the scheduled-train feed (not live)
+"$PY" $C/bake/ctrain_schedule.py "$G/misc/gtfs_0.zip" "$ROOT/data/calgary-ctrain.json.gz"
 "$PY" $B/bake.py "$G" "$OUT"
 "$PY" $B/shore.py "$G" "$OUT"
 "$PY" $B/shapes.py "$G" "$OUT"

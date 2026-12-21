@@ -49,6 +49,10 @@ export interface City {
    * grass stays green.
    */
   seasons?: 'north' | 'south' | 'evergreen';
+  /** E7: the city's air. Multipliers on the engine's own distance fog (density and haze), its colour, and exposure; left out, the engine's values stand exactly */
+  /** E8: the city's sky. Replaces the horizon, zenith or sky-light colour of an engine keyframe, picked by its solar altitude `a` */
+  sky?: { keys: SkyKey[] };
+  atmosphere?: { fog?: number; fogTint?: [number, number, number]; exposure?: number };
   /** how numbers and times are written: "us" (the default) is °F, mph, feet and a 12-hour clock with the month first;
    * "metric" is °C, km/h, metres and a 24-hour clock with the day first. The words stay English either way. */
   units?: 'us' | 'metric';
@@ -75,6 +79,8 @@ export interface City {
     /** Sentences added to About's opening paragraph, and credits added to Sources, only while the named feed is running (not dormant), by feed id */
     aboutIf?: Record<string, string>;
     creditsIf?: Record<string, (string | [string, string])[]>;
+    /** Legend rows by data basis (observed, estimated, scheduled, historical, simulated): a new explanation, or [label, explanation] */
+    legend?: Record<string, string | [string, string]>;
     /** who runs this, and what it is not */
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
@@ -126,6 +132,8 @@ export function cityId(): string {
 }
 
 /** Say plainly what is wrong with a city file. */
+/** E8: solar altitudes of the engine's sky keyframes (web/src/engine/sky.ts); a city may replace colours at these only. */
+export const SKY_ALTS = [-20, -11, -5, -0.5, 4, 12, 28, 60];
 export function check(c: any, id: string): City {
   const bad = (m: string): never => { throw new Error(`cities/${id}/city.json: ${m}`); };
   if (!c || typeof c !== 'object') bad('must hold one JSON object');
@@ -150,7 +158,12 @@ export function check(c: any, id: string): City {
   const tx = c.text ?? {};
   if (tx.about !== undefined && (typeof tx.about !== 'string' || !tx.about.trim())) bad('"text.about" is a sentence or more of text');
   if (tx.aboutIf !== undefined && (typeof tx.aboutIf !== 'object' || Object.values(tx.aboutIf).some((v) => typeof v !== 'string'))) bad('"text.aboutIf" maps feed ids to sentences');
+  if (tx.legend !== undefined && (typeof tx.legend !== 'object' || Object.values(tx.legend).some((v) => typeof v !== 'string' && !(Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === 'string'))))) bad('"text.legend" maps a data basis to an explanation or a [label, explanation] pair');
   if (tx.creditsIf !== undefined && (typeof tx.creditsIf !== 'object' || Object.values(tx.creditsIf).some((v) => !Array.isArray(v)))) bad('"text.creditsIf" maps feed ids to lists like "credits"');
+  const at = c.atmosphere, pos = (v: any, hi: number) => typeof v === 'number' && v > 0 && v <= hi;
+  if (at !== undefined && (typeof at !== 'object' || (at.fog !== undefined && !pos(at.fog, 4)) || (at.exposure !== undefined && !pos(at.exposure, 2)) || (at.fogTint !== undefined && !(Array.isArray(at.fogTint) && at.fogTint.length === 3 && at.fogTint.every((v: any) => pos(v, 2)))))) bad('"atmosphere" takes fog (0–4], exposure (0–2] and fogTint [r, g, b] each (0–2]');
+  const rgb = (v: any) => Array.isArray(v) && v.length === 3 && v.every((x: any) => typeof x === 'number' && x >= 0 && x <= 2);
+  if (c.sky !== undefined && !(Array.isArray(c.sky?.keys) && c.sky.keys.every((k: any) => SKY_ALTS.includes(k?.a) && ['hor', 'zen', 'sky'].some((n) => n in k) && Object.keys(k).every((n) => n === 'a' || (['hor', 'zen', 'sky'].includes(n) && rgb(k[n])))))) bad(`"sky.keys" entries take a (one of ${SKY_ALTS.join(', ')}) and hor, zen or sky as [r, g, b] in 0–2`);
   if (c.seasons !== undefined && !['north', 'south', 'evergreen'].includes(c.seasons)) bad('"seasons" is "north", "south" or "evergreen"');
   return c as City;
 }
@@ -163,4 +176,25 @@ export const ABOUT_DEFAULT = 'The trains, buses, ferries and planes are real and
 export function aboutText(text: NonNullable<City['text']>, running: (id: string) => boolean, description = CITY.description): string {
   const base = text.about ?? `${description} ${ABOUT_DEFAULT}`;
   return [base, ...Object.entries(text.aboutIf ?? {}).filter(([id]) => running(id)).map(([, t]) => t)].join(' ');
+}
+
+/** The legend's rows: the engine's own wording, unless the city's `text.legend` rewords a row. */
+export const LEGEND_DEFAULT: [string, string, string][] = [['observed', 'Observed', 'reported by a vehicle, sensor or agency'], ['estimated', 'Estimated', 'worked out from observations'], ['scheduled', 'Scheduled', 'published, not confirmed'], ['historical', 'Historical', 'a record of something over'], ['simulated', 'Simulated', 'street cars, lit windows, some street lamps']];
+export function legendRows(text: NonNullable<City['text']>): [string, string, string][] {
+  return LEGEND_DEFAULT.map(([c, n, t]) => { const o = text.legend?.[c]; return o === undefined ? [c, n, t] : typeof o === 'string' ? [c, n, o] : [c, o[0], o[1]]; });
+}
+
+/** E7: a city's air applied over the engine's sky. With no `atmosphere` every value is returned untouched. */
+export interface Air { fogDen: number; haze: number; fogCol: [number, number, number]; exposure: number }
+export function applyAtmosphere(a: City['atmosphere'], v: Air): Air {
+  if (!a) return v;
+  const f = a.fog ?? 1, t = a.fogTint ?? [1, 1, 1];
+  return { fogDen: v.fogDen * f, haze: Math.min(0.9, v.haze * f), fogCol: [v.fogCol[0] * t[0], v.fogCol[1] * t[1], v.fogCol[2] * t[2]], exposure: v.exposure * (a.exposure ?? 1) };
+}
+
+export interface SkyKey { a: number; hor?: number[]; zen?: number[]; sky?: number[] }
+/** The engine keyframes with the city's colours laid over them. With no `sky` the same array comes back untouched. */
+export function mergeSkyKeys<K extends { a: number; hor: number[]; zen: number[]; sky: number[] }>(keys: K[], sky: City['sky']): K[] {
+  if (!sky) return keys;
+  return keys.map((k) => { const o = sky.keys.find((x) => x.a === k.a); return o ? { ...k, ...(o.hor && { hor: o.hor }), ...(o.zen && { zen: o.zen }), ...(o.sky && { sky: o.sky }) } : k; });
 }

@@ -143,5 +143,29 @@
     "status": "rejected",
     "limitations": "Boston-era extra, turned off for Calgary v1 (LC-025): host not allowlisted, not a Calgary v1 layer.",
     "adapter": "cities/calgary/adapters/extras/off.ts"
+  },
+  {
+    "id": "ctrain-scheduled",
+    "name": "CTrain (scheduled, not live)",
+    "provider": "City of Calgary (Calgary Transit static GTFS)",
+    "category": "transit",
+    "docs": "https://data.calgary.ca/Transportation-Transit/Calgary-Transit-Scheduling-Data/npk7-z3bj",
+    "endpoint": "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed",
+    "dataType": "GTFS static (routes, trips, stop_times, calendar, calendar_dates, shapes), CTrain only",
+    "coverage": "Red and Blue lines",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "n/a (baked)",
+    "updateFrequency": "timetable changes per service period",
+    "observedLatency": null,
+    "license": "Open Government Licence - City of Calgary (attribution required). LC-019/LC-027 open.",
+    "class": "scheduled",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-20",
+      "result": "Phase 2A: 4 route ids, 4,111 trips, holiday exceptions applied; positions interpolated along GTFS shapes"
+    },
+    "limitations": "ESTIMATE: positions are worked out from the published timetable, not observed. Delays, short turns and disruptions are not shown. Labelled 'Scheduled, not live' on every train.",
+    "adapter": "cities/calgary/adapters/transit/ctrain-scheduled.ts"
   }
 ]

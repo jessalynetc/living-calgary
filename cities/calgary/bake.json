@@ -1,4 +1,15 @@
 {
   "osm": "openstreetmap-api-bbox",
-  "gtfs": ["https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed"]
+  "gtfs": [
+    "https://data.calgary.ca/download/npk7-z3bj/application%2Fx-zip-compressed"
+  ],
+  "min_height": true,
+  "max_height": 255,
+  "landmarks": [
+    [
+      "^Plus 15 skywalk",
+      "glass",
+      0
+    ]
+  ]
 }

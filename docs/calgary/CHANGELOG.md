@@ -1,5 +1,16 @@
 # Calgary project changelog
 
+## Phase 2A — 2026-12-20
+
+- Plus 15 (fu7z-c7ar) validated; 64 skywalks that the bake extruded from the ground as street-blocking blocks removed from the City building input (city-local).
+- City river pathways (qndb-27qm) merged under OSM priority (292 segments, 16.4 km); five pedestrian bridges (vchq-db2i) labelled.
+- CTrain positions from the static GTFS timetable (city-local feed `ctrain-scheduled`), labelled "Scheduled, not live" in hover and About; tests for holidays and for running with all networks down.
+- Opening view set in `cities/calgary/city.json`; credits list the new City layers.
+- Owner-approved engine changes: opt-in `min_height` (Plus 15 drawn raised), opt-in height cap up to 255 m, edge fog scaled to the frame. Tile culling relative to ground for high-altitude cities (owner-confirmed; **candidate to contribute back upstream**). Boston/Seattle paths unchanged. Citywide 2B estimates and prerequisites in doc 10.
+- Plus 15 look set to glass (LC-046); opening view corrected to face north-east toward YYC; engine-change ledger added (`ENGINE-CHANGE-LEDGER.md`).
+- Engine E6: legend wording per city; Calgary legend says "Scheduled, not live". Opening view A/B candidates for the owner (B default, pending). `UPSTREAM-FEEDBACK.md` drafted (not sent).
+- Opening view A1 chosen by the owner (skyline across the Bow, Calgary Tower site in frame). Found that Calgary Tower is dropped at conversion (TIN geometry); recorded as P1 candidate, not fixed.
+
 ## Phase 0A — 2026-12-19
 
 - Established project context, source-of-truth and approval boundaries on a dedicated discovery branch.
@@ -46,3 +57,7 @@ Owner approval and any next-phase work remain pending. Final Git commit identifi
 - **Engine (upstream candidate):** About text configurable per city (`text.about`, `text.aboutIf`, `text.creditsIf`); Boston and Seattle unchanged (regression test). Separate commit.
 - Calgary About text lists only what exists (buses, CTrain track and stations, airport weather, rivers and terrain; aircraft only when on).
 - Aircraft for personal local use behind `CALGARY_AIRCRAFT_PERSONAL=1`; adsb.lol blocked; adsb.fi credit shown only when on. Decisions LC-029 … LC-032.
+
+- Phase 2A final round: Calgary Tower TIN restored (LC-051, 4 structures only); opening view SW2 from St. Patrick's Island looking SW (LC-048). Boston/Seattle not re-baked; judged from tests only.
+- Phase 2A: opening view K2 (sky behind the skyline); haze diagnosis; E7 per-city atmosphere (LC-052). Sky gradient colours left as an open question.
+- Phase 2A closed: E8 sky colours per city (LC-053); K2 opening view is the default. PR #7 ready for review. Visual polish → P1 on a real GPU; all 2A screenshots are SwiftShader `mini` tier.
